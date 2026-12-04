@@ -14,7 +14,8 @@ from pathlib import Path
 
 import edge_tts
 
-VOICE = "en-US-AndrewNeural"
+VOICE = "en-US-BrianMultilingualNeural"  # casual, conversational; chosen by the user 2026-12-03
+RATE = "+10%"  # a little faster than default, so linking and reductions sound more natural
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "docs" / "days.json"
 OUT = ROOT / "docs" / "audio"
@@ -46,7 +47,7 @@ async def main(force: bool) -> None:
             if path.exists() and path.stat().st_size > 0 and not force:
                 skipped += 1
                 continue
-            await edge_tts.Communicate(speakable(en), VOICE).save(str(path))
+            await edge_tts.Communicate(speakable(en), VOICE, rate=RATE).save(str(path))
             made += 1
             print(f"{day['date']}/{cid}.mp3  {en}")
     print(f"done: {made} generated, {skipped} already there")

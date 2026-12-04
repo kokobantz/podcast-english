@@ -122,6 +122,7 @@ h1{font-size:20px;font-weight:800;letter-spacing:-.01em;margin:0;color:var(--acc
 <script>
 {
   const NEED = 3;
+  const AUDIO_VER = 2; // bump when audio is regenerated, so phones don't keep the old cached files
   const $ = id => document.getElementById(id);
   const screens = ["home", "review", "done"];
   let days = [], sel = null;
@@ -173,7 +174,7 @@ h1{font-size:20px;font-weight:800;letter-spacing:-.01em;margin:0;color:var(--acc
     audio.onerror = () => { if (cur === item) speakFallback(item.en); };
     audio.onplaying = () => $("play").classList.add("playing");
     audio.onended = audio.onpause = () => $("play").classList.remove("playing");
-    const src = "audio/" + sel.date + "/" + item.id + ".mp3";
+    const src = "audio/" + sel.date + "/" + item.id + ".mp3?v=" + AUDIO_VER;
     if (!audio.src.endsWith(src)) audio.src = src;
     audio.currentTime = 0;
     const p = audio.play();
