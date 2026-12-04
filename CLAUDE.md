@@ -39,7 +39,7 @@ vocab-bank.md              所有集数的生词总表（每次整理时追加�
 episodes/README.md         所有集数的索引
 episodes/*.md              每一集的复习笔记
 templates/episode-note.md  单集笔记模板
-docs/index.html            复习网站页面（按天复习，点英文看中文）
+docs/index.html            复习网站页面（闪卡：默认复习昨天的内容，认识/忘记，连续认识 3 次才算过，进度存在浏览器里）
 docs/days.json             复习网站的数据，每天一条（每次整理时追加）
 ```
 

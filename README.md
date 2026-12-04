@@ -2,7 +2,7 @@
 
 用英文播客练听力的学习记录：每集一个会话，精听后整理成复习笔记。
 
-- **复习网站**：https://kokobantz.github.io/podcast-english/ （按天复习，点英文看中文）
+- **复习网站**：https://kokobantz.github.io/podcast-english/ （闪卡复习：默认复习昨天的内容，每张卡片连续认识 3 次才算过）
 - 单集笔记：[episodes/](episodes/README.md)
 - 生词总表：[vocab-bank.md](vocab-bank.md)
 - 学习者档案：[learner-profile.md](learner-profile.md)

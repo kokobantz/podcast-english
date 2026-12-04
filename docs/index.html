@@ -8,192 +8,255 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE everyday study
-   IDEA a box of index cards sorted by day: pick a day, tap a card to see the Chinese
-   PICTURE the card list itself, English always visible, Chinese revealed on tap
-   COLOUR white paper ground, tomato band on top, green ink for the answers
-   TYPE Outfit 800 for titles + Outfit for text, system CJK faces for Chinese
-   LAYOUT band with title and day tabs across the top; below, the day's heading then one list; on a phone the Chinese drops under the English */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15171c);--ink:light-dark(#1b1b1f,#ecebe8);--muted:light-dark(#6c6a70,#9c9ba3);--line:light-dark(#ece7e3,#2b2e35);--band:light-dark(#df4f36,#a83a27);--zh:light-dark(#18744c,#63d39f);--hover:light-dark(#fff3ef,#1f2228);--btn:light-dark(#ffffff,#1d2026)}
-:root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark}
+/* VOICE everyday study, as quiet as possible
+   IDEA one flashcard at a time: English, tap, Chinese, then 认识 / 忘记
+   PICTURE the card itself, large and centred, with three dots for the streak
+   COLOUR white ground, tomato accent, green for 认识 and the answer
+   TYPE Outfit for Latin, system CJK faces for Chinese
+   LAYOUT single column, max 560px; card fills the middle, big buttons at the bottom within thumb reach */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15171c);--ink:light-dark(#1b1b1f,#ecebe8);--muted:light-dark(#77747b,#9c9ba3);--line:light-dark(#ece7e3,#2b2e35);--soft:light-dark(#faf7f5,#1c1f25);--accent:light-dark(#df4f36,#ee6a50);--yes:light-dark(#18744c,#4cc58c);--no:light-dark(#c2410c,#f08a5d)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Outfit","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;overflow-x:clip}
-.pad{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-.inner{max-width:860px;margin:0 auto}
-header{background:var(--band);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 28px);padding-bottom:18px}
-h1{font-size:clamp(32px,6vw,44px);line-height:1.05;letter-spacing:-.02em;font-weight:800;margin:0}
-.lede{margin:6px 0 16px;font-size:15px;opacity:.92}
-.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
-.day{flex:none;font:inherit;font-size:15px;font-weight:500;min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.14);color:#fff;cursor:pointer;white-space:nowrap}
-.day:hover{background:rgba(255,255,255,.26)}
-.day[aria-pressed=true]{background:#fff;color:#b23a25;border-color:#fff;font-weight:700}
-main{padding-block:22px 64px}
-h2{font-size:clamp(22px,3.6vw,28px);line-height:1.15;letter-spacing:-.01em;font-weight:700;margin:0}
-.meta{color:var(--muted);font-size:14px;margin-top:4px}
-.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:16px 0 4px;position:sticky;top:0;background:var(--bg);padding-block:8px;z-index:2;border-bottom:1px solid var(--line)}
-.count{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
-.tools button{font:inherit;font-size:14px;min-height:40px;padding:6px 14px;border-radius:8px;border:1px solid var(--line);background:var(--btn);color:var(--ink);cursor:pointer}
-.tools button:hover{border-color:var(--band);color:var(--band)}
-h3{font-size:17px;font-weight:700;margin:26px 0 6px;display:flex;gap:8px;align-items:baseline}
-h3 span{font-size:14px;font-weight:400;color:var(--muted)}
-.card{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;padding:12px 10px;border-bottom:1px solid var(--line);cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;border-radius:6px}
-.card:hover{background:var(--hover)}
-.card:focus-visible{outline:2px solid var(--band);outline-offset:2px}
-.words .card{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-.en{font-size:17px;line-height:1.5}
-.n{color:var(--muted);font-size:13px;margin-right:8px;font-variant-numeric:tabular-nums}
-.zh{color:var(--zh);font-size:16px;line-height:1.5;visibility:hidden}
-.card.open .zh{visibility:visible}
-.msg{color:var(--muted);padding:40px 0}
-@media(max-width:600px){
-.card,.words .card{grid-template-columns:minmax(0,1fr);gap:4px;padding:12px 4px}
-.zh{display:none}
-.card.open .zh{display:block}
-.en{font-size:16.5px}
-}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Outfit","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;overflow-x:clip}
+button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.screen{min-height:100%;max-width:560px;margin:0 auto;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top,0px) + 20px) max(16px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 20px) max(16px,env(safe-area-inset-left,0px))}
+h1{font-size:20px;font-weight:800;letter-spacing:-.01em;margin:0;color:var(--accent)}
+.home-main{flex:1;display:flex;flex-direction:column;justify-content:center;gap:14px;padding-block:24px}
+.when{font-size:15px;color:var(--muted);margin:0}
+.title{font-size:clamp(26px,7vw,34px);line-height:1.12;letter-spacing:-.02em;font-weight:700;margin:0}
+.meta{color:var(--muted);margin:0}
+.bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--yes);border-radius:99px;transition:width .3s}
+.prog{font-size:15px;margin:0;font-variant-numeric:tabular-nums}
+.primary{width:100%;min-height:58px;border:0;border-radius:14px;background:var(--accent);color:#fff;font-size:19px;font-weight:700}
+.primary:active{transform:scale(.99)}
+.link{background:none;border:0;color:var(--muted);font-size:14px;padding:10px;text-decoration:underline;text-underline-offset:3px}
+.rule{color:var(--muted);font-size:14px;margin:6px 0 0;text-align:center}
+.others{margin-top:26px;border-top:1px solid var(--line);padding-top:14px}
+.others p{margin:0 0 8px;font-size:14px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:40px;padding:6px 14px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:14px;white-space:nowrap}
+.chip[aria-pressed=true]{border-color:var(--accent);color:var(--accent);font-weight:700}
+.rtop{display:flex;align-items:center;gap:12px}
+.rtop .bar{flex:1}
+.ghost{background:none;border:0;color:var(--muted);font-size:15px;padding:8px 4px;min-height:44px}
+.count{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.round{font-size:13px;color:var(--muted);margin:6px 0 0;text-align:center}
+.card{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:16px;padding:28px 8px;margin-block:12px;border-radius:20px;background:var(--soft);user-select:none}
+.kind{font-size:13px;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:2px 10px}
+.en{margin:0;font-size:clamp(22px,5.6vw,27px);line-height:1.4;font-weight:500;overflow-wrap:anywhere}
+.card.word .en{font-size:clamp(30px,9vw,40px);font-weight:700;letter-spacing:-.01em}
+.zh{margin:0;font-size:20px;line-height:1.5;color:var(--yes);font-weight:500}
+.dots{display:flex;gap:8px}
+.dots span{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--yes)}
+.dots span.on{background:var(--yes)}
+.judge{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.judge button{min-height:58px;border-radius:14px;font-size:19px;font-weight:700;border:2px solid}
+.no{background:var(--bg);color:var(--no);border-color:var(--no)!important}
+.yes{background:var(--yes);color:#fff;border-color:var(--yes)!important}
+.hint{font-size:12px;color:var(--muted);text-align:center;margin:10px 0 0}
+.done-main{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:12px}
+.check{width:88px;height:88px;border-radius:50%;background:var(--yes);display:grid;place-items:center}
+.check svg{width:44px;height:44px}
+.msg{color:var(--muted);text-align:center;padding:60px 0}
+@media(hover:none){.hint{display:none}}
 </style>
 </head>
 <body>
 
-<header class="pad">
-  <div class="inner">
-    <h1>听力复习</h1>
-    <p class="lede">选一天，点英文看中文，再点一下隐藏。</p>
-    <nav class="days" id="days" aria-label="按天选择"></nav>
-  </div>
-</header>
-
-<main class="pad">
-  <div class="inner" id="main">
+<section id="home" class="screen">
+  <h1>听力复习</h1>
+  <div class="home-main" id="homeMain">
     <p class="msg">正在加载……</p>
   </div>
-</main>
+</section>
+
+<section id="review" class="screen" hidden>
+  <div class="rtop">
+    <button id="quit" class="ghost" type="button">退出</button>
+    <div class="bar"><i id="rBar"></i></div>
+    <span id="rCount" class="count"></span>
+  </div>
+  <p id="rRound" class="round"></p>
+  <div id="card" class="card">
+    <span id="kind" class="kind"></span>
+    <p id="en" class="en"></p>
+    <p id="zh" class="zh" hidden></p>
+    <div id="dots" class="dots" aria-label="连续认识次数"></div>
+  </div>
+  <button id="reveal" class="primary" type="button">显示中文</button>
+  <div id="judge" class="judge" hidden>
+    <button id="forgot" class="no" type="button">忘记</button>
+    <button id="know" class="yes" type="button">认识</button>
+  </div>
+  <p class="hint">空格：显示中文　←：忘记　→：认识</p>
+</section>
+
+<section id="done" class="screen" hidden>
+  <h1>听力复习</h1>
+  <div class="done-main">
+    <div class="check"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+    <h2 class="title">全部通过</h2>
+    <p id="doneText" class="meta"></p>
+  </div>
+  <button id="back" class="primary" type="button">返回</button>
+</section>
 
 <script>
 {
-  const main = document.getElementById("main");
-  const tabs = document.getElementById("days");
-  let days = [];
-  let cur = null;
+  const NEED = 3;
+  const $ = id => document.getElementById(id);
+  const screens = ["home", "review", "done"];
+  let days = [], sel = null;
+  let deck = [], st = null, queue = [], round = 0, cur = null, lastId = null;
 
-  const startOfToday = () => { const d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate()); };
+  const pad = n => String(n).padStart(2, "0");
+  const todayIso = () => { const d = new Date(); return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); };
   const parts = iso => iso.split("-").map(Number);
 
   function relLabel(iso) {
     const [y, m, d] = parts(iso);
-    const diff = Math.round((startOfToday() - new Date(y, m - 1, d)) / 864e5);
-    if (diff === 0) return "今天";
-    if (diff === 1) return "昨天";
-    if (diff === 2) return "前天";
-    if (diff > 2) return diff + " 天前";
-    return "";
+    const t = new Date(); const t0 = new Date(t.getFullYear(), t.getMonth(), t.getDate());
+    const diff = Math.round((t0 - new Date(y, m - 1, d)) / 864e5);
+    return diff === 0 ? "今天" : diff === 1 ? "昨天" : diff === 2 ? "前天" : diff > 2 ? diff + " 天前" : "";
+  }
+  function dayLabel(iso) { const [, m, d] = parts(iso); const r = relLabel(iso); return m + "月" + d + "日" + (r ? " · " + r : ""); }
+
+  const key = d => "podcast-review:" + d;
+  function load(d) { try { const v = JSON.parse(localStorage.getItem(key(d))); if (v && v.streak) return v; } catch (e) {} return { streak: {} }; }
+  function save() { try { localStorage.setItem(key(sel.date), JSON.stringify(st)); } catch (e) {} }
+
+  function buildDeck(day) {
+    const s = (day.sentences || []).map((p, i) => ({ id: "s" + i, kind: "句子", en: p[0], zh: p[1] }));
+    const w = (day.words || []).map((p, i) => ({ id: "w" + i, kind: "单词", en: p[0], zh: p[1] }));
+    return s.concat(w);
+  }
+  const streakOf = it => st.streak[it.id] || 0;
+  const doneCount = () => deck.filter(it => streakOf(it) >= NEED).length;
+
+  function show(name) { screens.forEach(s => { $(s).hidden = s !== name; }); window.scrollTo(0, 0); }
+
+  function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+
+  function renderHome() {
+    deck = buildDeck(sel);
+    st = load(sel.date);
+    const total = deck.length, done = doneCount(), passed = total > 0 && done === total;
+    const nS = (sel.sentences || []).length, nW = (sel.words || []).length;
+    const box = $("homeMain");
+    box.textContent = "";
+    box.append(el("p", "when", "复习 " + dayLabel(sel.date) + "的内容"));
+    box.append(el("h2", "title", sel.title));
+    box.append(el("p", "meta", [sel.show, nS + " 个句子", nW + " 个单词"].filter(Boolean).join(" · ")));
+    const bar = el("div", "bar"); const fill = el("i"); fill.style.width = (total ? done / total * 100 : 0) + "%"; bar.append(fill); box.append(bar);
+    box.append(el("p", "prog", passed ? "已全部通过 ✓" : "已过 " + done + " / " + total));
+
+    const start = el("button", "primary", passed ? "再复习一遍" : done > 0 || Object.keys(st.streak).length ? "继续复习" : "开始复习");
+    start.type = "button";
+    start.addEventListener("click", () => { if (passed) { st = { streak: {} }; save(); } startReview(); });
+    box.append(start);
+    box.append(el("p", "rule", "每张卡片连续认识 " + NEED + " 次才算过，忘记的会在下一轮再出现。"));
+
+    if (Object.keys(st.streak).length && !passed) {
+      const reset = el("button", "link", "清空进度，从头开始");
+      reset.type = "button";
+      reset.addEventListener("click", () => { st = { streak: {} }; save(); renderHome(); });
+      box.append(reset);
+    }
+
+    if (days.length > 1) {
+      const others = el("div", "others");
+      others.append(el("p", null, "其他日期"));
+      const chips = el("div", "chips");
+      days.forEach(d => {
+        const ok = (() => { const s = load(d.date), dk = buildDeck(d); return dk.length && dk.every(it => (s.streak[it.id] || 0) >= NEED); })();
+        const c = el("button", "chip", dayLabel(d.date) + (ok ? " ✓" : ""));
+        c.type = "button";
+        c.setAttribute("aria-pressed", String(d === sel));
+        c.addEventListener("click", () => { sel = d; renderHome(); });
+        chips.append(c);
+      });
+      others.append(chips);
+      box.append(others);
+    }
+    show("home");
   }
 
-  function dayLabel(iso) {
-    const [, m, d] = parts(iso);
-    const r = relLabel(iso);
-    return m + "月" + d + "日" + (r ? " · " + r : "");
+  function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+  function newRound() {
+    queue = shuffle(deck.filter(it => streakOf(it) < NEED));
+    if (queue.length > 1 && queue[0].id === lastId) { [queue[0], queue[1]] = [queue[1], queue[0]]; }
+    round++;
   }
 
-  function el(tag, cls, text) {
-    const e = document.createElement(tag);
-    if (cls) e.className = cls;
-    if (text != null) e.textContent = text;
-    return e;
+  function startReview() { round = 0; lastId = null; queue = []; show("review"); next(); }
+
+  function updateTop() {
+    const total = deck.length, done = doneCount();
+    $("rBar").style.width = (total ? done / total * 100 : 0) + "%";
+    $("rCount").textContent = "已过 " + done + "/" + total;
+    $("rRound").textContent = "第 " + round + " 轮 · 本轮还剩 " + (queue.length + 1);
   }
 
-  function renderTabs() {
-    tabs.textContent = "";
-    days.forEach(day => {
-      const b = el("button", "day", dayLabel(day.date));
-      b.type = "button";
-      b.setAttribute("aria-pressed", String(day === cur));
-      b.addEventListener("click", () => { if (day !== cur) location.hash = day.date; });
-      tabs.append(b);
-    });
+  function next() {
+    if (!queue.length) {
+      if (doneCount() === deck.length) { finish(); return; }
+      newRound();
+    }
+    cur = queue.shift();
+    $("card").className = "card" + (cur.kind === "单词" ? " word" : "");
+    $("kind").textContent = cur.kind;
+    $("en").textContent = cur.en;
+    $("zh").textContent = cur.zh;
+    $("zh").hidden = true;
+    const dots = $("dots"); dots.textContent = "";
+    for (let i = 0; i < NEED; i++) { const s = el("span"); if (i < streakOf(cur)) s.className = "on"; dots.append(s); }
+    $("reveal").hidden = false;
+    $("judge").hidden = true;
+    updateTop();
   }
 
-  function updateCount() {
-    const all = main.querySelectorAll(".card").length;
-    const open = main.querySelectorAll(".card.open").length;
-    const c = main.querySelector(".count");
-    if (c) c.textContent = "已看 " + open + " / " + all;
+  function reveal() { if (!cur || !$("zh").hidden) return; $("zh").hidden = false; $("reveal").hidden = true; $("judge").hidden = false; }
+
+  function answer(know) {
+    if (!cur || $("zh").hidden) return;
+    st.streak[cur.id] = know ? streakOf(cur) + 1 : 0;
+    save();
+    lastId = cur.id;
+    next();
   }
 
-  function card(pair, i) {
-    const row = el("div", "card");
-    row.tabIndex = 0;
-    row.setAttribute("role", "button");
-    row.setAttribute("aria-expanded", "false");
-    const en = el("div", "en");
-    en.append(el("span", "n", (i + 1) + "."), document.createTextNode(pair[0]));
-    row.append(en, el("div", "zh", pair[1]));
-    const toggle = () => {
-      const open = row.classList.toggle("open");
-      row.setAttribute("aria-expanded", String(open));
-      updateCount();
-    };
-    row.addEventListener("click", toggle);
-    row.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); } });
-    return row;
+  function finish() {
+    cur = null;
+    $("doneText").textContent = dayLabel(sel.date) + "的 " + deck.length + " 张卡片都已经连续认识 " + NEED + " 次，今天的复习完成了。";
+    show("done");
   }
 
-  function section(title, list, cls) {
-    const wrap = el("section", cls);
-    const h = el("h3", null, title);
-    h.append(el("span", null, String(list.length)));
-    wrap.append(h);
-    list.forEach((p, i) => wrap.append(card(p, i)));
-    return wrap;
-  }
+  $("reveal").addEventListener("click", reveal);
+  $("card").addEventListener("click", reveal);
+  $("know").addEventListener("click", () => answer(true));
+  $("forgot").addEventListener("click", () => answer(false));
+  $("quit").addEventListener("click", () => { cur = null; renderHome(); });
+  $("back").addEventListener("click", renderHome);
+  document.addEventListener("keydown", e => {
+    if ($("review").hidden) return;
+    if (e.key === " " || e.key === "Enter") { e.preventDefault(); if ($("zh").hidden) reveal(); }
+    else if (e.key === "ArrowLeft" || e.key === "1") answer(false);
+    else if (e.key === "ArrowRight" || e.key === "2") answer(true);
+  });
 
-  function setAll(open) {
-    main.querySelectorAll(".card").forEach(r => {
-      r.classList.toggle("open", open);
-      r.setAttribute("aria-expanded", String(open));
-    });
-    updateCount();
-  }
-
-  function renderDay() {
-    main.textContent = "";
-    main.append(el("h2", null, cur.title));
-    main.append(el("p", "meta", [cur.show, cur.date, cur.range].filter(Boolean).join("　")));
-
-    const tools = el("div", "tools");
-    const btns = el("div");
-    const show = el("button", null, "全部显示");
-    const hide = el("button", null, "全部隐藏");
-    show.type = hide.type = "button";
-    show.addEventListener("click", () => setAll(true));
-    hide.addEventListener("click", () => setAll(false));
-    btns.append(show, document.createTextNode(" "), hide);
-    tools.append(el("span", "count"), btns);
-    main.append(tools);
-
-    if (cur.sentences && cur.sentences.length) main.append(section("句子", cur.sentences, "sentences"));
-    if (cur.words && cur.words.length) main.append(section("单词和短语", cur.words, "words"));
-    updateCount();
-  }
-
-  function pick() {
-    const h = decodeURIComponent(location.hash.slice(1));
-    cur = days.find(d => d.date === h) || days[0];
-    renderTabs();
-    renderDay();
-    window.scrollTo(0, 0);
-  }
-
-  fetch("days.json")
+  fetch("days.json", { cache: "no-cache" })
     .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(data => {
       days = data.slice().sort((a, b) => b.date.localeCompare(a.date));
-      if (!days.length) { main.textContent = ""; main.append(el("p", "msg", "还没有复习内容。")); return; }
-      pick();
-      addEventListener("hashchange", pick);
+      if (!days.length) { $("homeMain").textContent = ""; $("homeMain").append(el("p", "msg", "还没有复习内容。")); return; }
+      const t = todayIso();
+      sel = days.find(d => d.date < t) || days[0];
+      renderHome();
     })
-    .catch(() => { main.textContent = ""; main.append(el("p", "msg", "没加载到复习内容，刷新一下试试。")); });
+    .catch(() => { $("homeMain").textContent = ""; $("homeMain").append(el("p", "msg", "没加载到复习内容，刷新一下试试。")); });
 }
 </script>
 </body>
