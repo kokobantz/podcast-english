@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#df4f36">
+<title>听力复习</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study
+   IDEA a box of index cards sorted by day: pick a day, tap a card to see the Chinese
+   PICTURE the card list itself, English always visible, Chinese revealed on tap
+   COLOUR white paper ground, tomato band on top, green ink for the answers
+   TYPE Outfit 800 for titles + Outfit for text, system CJK faces for Chinese
+   LAYOUT band with title and day tabs across the top; below, the day's heading then one list; on a phone the Chinese drops under the English */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15171c);--ink:light-dark(#1b1b1f,#ecebe8);--muted:light-dark(#6c6a70,#9c9ba3);--line:light-dark(#ece7e3,#2b2e35);--band:light-dark(#df4f36,#a83a27);--zh:light-dark(#18744c,#63d39f);--hover:light-dark(#fff3ef,#1f2228);--btn:light-dark(#ffffff,#1d2026)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Outfit","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;overflow-x:clip}
+.pad{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.inner{max-width:860px;margin:0 auto}
+header{background:var(--band);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 28px);padding-bottom:18px}
+h1{font-size:clamp(32px,6vw,44px);line-height:1.05;letter-spacing:-.02em;font-weight:800;margin:0}
+.lede{margin:6px 0 16px;font-size:15px;opacity:.92}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.day{flex:none;font:inherit;font-size:15px;font-weight:500;min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.14);color:#fff;cursor:pointer;white-space:nowrap}
+.day:hover{background:rgba(255,255,255,.26)}
+.day[aria-pressed=true]{background:#fff;color:#b23a25;border-color:#fff;font-weight:700}
+main{padding-block:22px 64px}
+h2{font-size:clamp(22px,3.6vw,28px);line-height:1.15;letter-spacing:-.01em;font-weight:700;margin:0}
+.meta{color:var(--muted);font-size:14px;margin-top:4px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:16px 0 4px;position:sticky;top:0;background:var(--bg);padding-block:8px;z-index:2;border-bottom:1px solid var(--line)}
+.count{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.tools button{font:inherit;font-size:14px;min-height:40px;padding:6px 14px;border-radius:8px;border:1px solid var(--line);background:var(--btn);color:var(--ink);cursor:pointer}
+.tools button:hover{border-color:var(--band);color:var(--band)}
+h3{font-size:17px;font-weight:700;margin:26px 0 6px;display:flex;gap:8px;align-items:baseline}
+h3 span{font-size:14px;font-weight:400;color:var(--muted)}
+.card{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;padding:12px 10px;border-bottom:1px solid var(--line);cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;border-radius:6px}
+.card:hover{background:var(--hover)}
+.card:focus-visible{outline:2px solid var(--band);outline-offset:2px}
+.words .card{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.en{font-size:17px;line-height:1.5}
+.n{color:var(--muted);font-size:13px;margin-right:8px;font-variant-numeric:tabular-nums}
+.zh{color:var(--zh);font-size:16px;line-height:1.5;visibility:hidden}
+.card.open .zh{visibility:visible}
+.msg{color:var(--muted);padding:40px 0}
+@media(max-width:600px){
+.card,.words .card{grid-template-columns:minmax(0,1fr);gap:4px;padding:12px 4px}
+.zh{display:none}
+.card.open .zh{display:block}
+.en{font-size:16.5px}
+}
+</style>
+</head>
+<body>
+
+<header class="pad">
+  <div class="inner">
+    <h1>听力复习</h1>
+    <p class="lede">选一天，点英文看中文，再点一下隐藏。</p>
+    <nav class="days" id="days" aria-label="按天选择"></nav>
+  </div>
+</header>
+
+<main class="pad">
+  <div class="inner" id="main">
+    <p class="msg">正在加载……</p>
+  </div>
+</main>
+
+<script>
+{
+  const main = document.getElementById("main");
+  const tabs = document.getElementById("days");
+  let days = [];
+  let cur = null;
+
+  const startOfToday = () => { const d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate()); };
+  const parts = iso => iso.split("-").map(Number);
+
+  function relLabel(iso) {
+    const [y, m, d] = parts(iso);
+    const diff = Math.round((startOfToday() - new Date(y, m - 1, d)) / 864e5);
+    if (diff === 0) return "今天";
+    if (diff === 1) return "昨天";
+    if (diff === 2) return "前天";
+    if (diff > 2) return diff + " 天前";
+    return "";
+  }
+
+  function dayLabel(iso) {
+    const [, m, d] = parts(iso);
+    const r = relLabel(iso);
+    return m + "月" + d + "日" + (r ? " · " + r : "");
+  }
+
+  function el(tag, cls, text) {
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+
+  function renderTabs() {
+    tabs.textContent = "";
+    days.forEach(day => {
+      const b = el("button", "day", dayLabel(day.date));
+      b.type = "button";
+      b.setAttribute("aria-pressed", String(day === cur));
+      b.addEventListener("click", () => { if (day !== cur) location.hash = day.date; });
+      tabs.append(b);
+    });
+  }
+
+  function updateCount() {
+    const all = main.querySelectorAll(".card").length;
+    const open = main.querySelectorAll(".card.open").length;
+    const c = main.querySelector(".count");
+    if (c) c.textContent = "已看 " + open + " / " + all;
+  }
+
+  function card(pair, i) {
+    const row = el("div", "card");
+    row.tabIndex = 0;
+    row.setAttribute("role", "button");
+    row.setAttribute("aria-expanded", "false");
+    const en = el("div", "en");
+    en.append(el("span", "n", (i + 1) + "."), document.createTextNode(pair[0]));
+    row.append(en, el("div", "zh", pair[1]));
+    const toggle = () => {
+      const open = row.classList.toggle("open");
+      row.setAttribute("aria-expanded", String(open));
+      updateCount();
+    };
+    row.addEventListener("click", toggle);
+    row.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); } });
+    return row;
+  }
+
+  function section(title, list, cls) {
+    const wrap = el("section", cls);
+    const h = el("h3", null, title);
+    h.append(el("span", null, String(list.length)));
+    wrap.append(h);
+    list.forEach((p, i) => wrap.append(card(p, i)));
+    return wrap;
+  }
+
+  function setAll(open) {
+    main.querySelectorAll(".card").forEach(r => {
+      r.classList.toggle("open", open);
+      r.setAttribute("aria-expanded", String(open));
+    });
+    updateCount();
+  }
+
+  function renderDay() {
+    main.textContent = "";
+    main.append(el("h2", null, cur.title));
+    main.append(el("p", "meta", [cur.show, cur.date, cur.range].filter(Boolean).join("　")));
+
+    const tools = el("div", "tools");
+    const btns = el("div");
+    const show = el("button", null, "全部显示");
+    const hide = el("button", null, "全部隐藏");
+    show.type = hide.type = "button";
+    show.addEventListener("click", () => setAll(true));
+    hide.addEventListener("click", () => setAll(false));
+    btns.append(show, document.createTextNode(" "), hide);
+    tools.append(el("span", "count"), btns);
+    main.append(tools);
+
+    if (cur.sentences && cur.sentences.length) main.append(section("句子", cur.sentences, "sentences"));
+    if (cur.words && cur.words.length) main.append(section("单词和短语", cur.words, "words"));
+    updateCount();
+  }
+
+  function pick() {
+    const h = decodeURIComponent(location.hash.slice(1));
+    cur = days.find(d => d.date === h) || days[0];
+    renderTabs();
+    renderDay();
+    window.scrollTo(0, 0);
+  }
+
+  fetch("days.json")
+    .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(data => {
+      days = data.slice().sort((a, b) => b.date.localeCompare(a.date));
+      if (!days.length) { main.textContent = ""; main.append(el("p", "msg", "还没有复习内容。")); return; }
+      pick();
+      addEventListener("hashchange", pick);
+    })
+    .catch(() => { main.textContent = ""; main.append(el("p", "msg", "没加载到复习内容，刷新一下试试。")); });
+}
+</script>
+</body>
+</html>

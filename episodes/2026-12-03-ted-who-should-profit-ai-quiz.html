@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>自测：Who should profit when AI comes to town?</title>
+<style>
+  :root { --line: #e5e5e5; --muted: #888; --accent: #c0392b; --zh: #2c6e49; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif; color: #222; background: #fafafa; }
+  main { max-width: 880px; margin: 0 auto; padding: 28px 20px 60px; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  .meta { color: var(--muted); font-size: 13px; }
+  .bar { display: flex; justify-content: space-between; align-items: center; margin: 18px 0 6px; font-size: 13px; color: var(--muted); }
+  button { font: inherit; font-size: 13px; padding: 5px 12px; border: 1px solid #ccc; background: #fff; border-radius: 6px; cursor: pointer; }
+  button:hover { border-color: var(--accent); color: var(--accent); }
+  h2 { font-size: 15px; margin: 26px 0 8px; padding-bottom: 4px; border-bottom: 2px solid var(--accent); }
+  .item { display: grid; grid-template-columns: 1.3fr 1fr; gap: 16px; padding: 10px 12px; margin: 0; border-bottom: 1px solid var(--line); background: #fff; cursor: pointer; user-select: none; }
+  .item:hover { background: #fdf6f5; }
+  .item .en { font-size: 15.5px; line-height: 1.55; }
+  .item .zh { font-size: 14.5px; line-height: 1.55; color: var(--zh); visibility: hidden; }
+  .item.open .zh { visibility: visible; }
+  .words .item { grid-template-columns: 1fr 1fr; }
+  .num { color: var(--muted); margin-right: 6px; font-size: 13px; }
+  @media (max-width: 600px) {
+    .item, .words .item { grid-template-columns: 1fr; gap: 4px; }
+    .item .zh { display: none; }
+    .item.open .zh { display: block; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>Who should profit when AI comes to town?</h1>
+  <div class="meta">TED · 2026-12-03 · 精听 00:00–05:22</div>
+
+  <div class="bar">
+    <span>点一下英文，旁边显示中文；再点一下隐藏。<span id="count"></span></span>
+    <span><button id="showAll">全部显示</button> <button id="hideAll">全部隐藏</button></span>
+  </div>
+
+  <h2>句子</h2>
+  <div id="sentences"></div>
+
+  <h2>单词和短语</h2>
+  <div id="words" class="words"></div>
+</main>
+
+<script>
+const sentences = [
+  ["It's a rural county right outside of Macon.", "这是个农村县，就在梅肯市城外。"],
+  ["Monroe County is a rural county, and I intend for it to stay that way.", "门罗县是农村县，我打算让它一直保持这样。"],
+  ["Public sentiment towards data centers has soured considerably.", "公众对数据中心的态度明显变差了。"],
+  ["The fact that I'm even up here talking about data centers means you're probably skeptical.", "光是我站在台上谈数据中心，就说明你们可能心存怀疑。"],
+  ["It is rooted in the belief that communities are stewards and shareholders of the resources they possess.", "这个想法基于一个信念：社区是自己资源的守护者，也是股东。"],
+  ["What I'm proposing is a digital community trust, funded by the industry, administered by the communities.", "我的提议是一个数字社区信托基金，由行业出资，由社区管理。"],
+  ["Let me tell you how I got to that lunch.", "我先说说我是怎么走到那顿午饭这一步的。"],
+  ["Being an energy person at a tech company sounds like a dead-end job.", "在科技公司搞能源，听起来是个没前途的工作。"],
+  ["I got to have a front-row seat at the build-out of the digital infrastructure.", "我有幸近距离见证了数字基础设施的大规模建设。"],
+  ["I had the good fortune early on to take Steve Ballmer on his first tour of a data center.", "我很早就有幸带鲍尔默第一次参观数据中心。"],
+  ["And Steve was on to something.", "Steve 还真说到点子上了。"],
+  ["But that landman moniker, it also carries some baggage, right?", "但 landman 这个称呼也带点贬义，对吧？"],
+  ["It implies something that is extractive.", "它暗示一种榨取的关系。"],
+  ["Adding large round-the-clock electric loads to the grid can actually be helpful to mitigate rate increases.", "给电网增加大量 24 小时不停的用电，反而有助于缓解电价上涨。"],
+  ["Town halls and public hearings addressing data centers have become hostile.", "讨论数据中心的市民大会和听证会，气氛变得很敌对。"],
+];
+
+const words = [
+  ["rural county", "农村县"],
+  ["right outside of", "就在……城外"],
+  ["the potential to do", "做某事的可能"],
+  ["turn to sb", "转身对某人说"],
+  ["stay that way", "保持现状"],
+  ["sour (v.)", "变坏、恶化"],
+  ["be rooted in", "基于、源于"],
+  ["steward", "守护者"],
+  ["shareholder", "股东"],
+  ["trust (n.)", "信托基金"],
+  ["administer", "管理"],
+  ["get to do", "有机会做"],
+  ["dead-end job", "没前途的工作"],
+  ["build-out", "大规模建设"],
+  ["front-row seat", "近距离见证"],
+  ["underlie", "构成……的基础"],
+  ["server rack", "服务器机架"],
+  ["smirk", "得意的笑"],
+  ["bombast", "浮夸、夸张的劲儿"],
+  ["be on to something", "说到点子上、发现了关键"],
+  ["be featured in", "被（媒体）报道"],
+  ["grid", "电网"],
+  ["moniker", "称号"],
+  ["carry baggage", "带贬义、有负面联想"],
+  ["extractive", "榨取的"],
+  ["encouraging", "令人鼓舞的"],
+  ["round-the-clock", "24 小时不停的"],
+  ["mitigate", "缓解"],
+  ["denominator", "分母"],
+  ["property taxes", "房产税"],
+  ["distribution center", "物流中心"],
+  ["nevertheless", "尽管如此"],
+  ["address (v.)", "讨论、回应、处理"],
+  ["hostile", "敌对的"],
+];
+
+function render(list, containerId) {
+  const box = document.getElementById(containerId);
+  list.forEach(([en, zh], i) => {
+    const row = document.createElement("div");
+    row.className = "item";
+    row.innerHTML = `<div class="en"><span class="num">${i + 1}.</span></div><div class="zh"></div>`;
+    row.querySelector(".en").append(en);
+    row.querySelector(".zh").textContent = zh;
+    row.addEventListener("click", () => { row.classList.toggle("open"); updateCount(); });
+    box.appendChild(row);
+  });
+}
+
+function updateCount() {
+  const all = document.querySelectorAll(".item").length;
+  const open = document.querySelectorAll(".item.open").length;
+  document.getElementById("count").textContent = `（已看 ${open} / ${all}）`;
+}
+
+render(sentences, "sentences");
+render(words, "words");
+updateCount();
+
+document.getElementById("showAll").onclick = () => { document.querySelectorAll(".item").forEach(r => r.classList.add("open")); updateCount(); };
+document.getElementById("hideAll").onclick = () => { document.querySelectorAll(".item").forEach(r => r.classList.remove("open")); updateCount(); };
+</script>
+</body>
+</html>
