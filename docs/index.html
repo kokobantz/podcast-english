@@ -9,9 +9,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday study, as quiet as possible
-   IDEA one flashcard at a time: English, tap, Chinese, then 认识 / 忘记
-   PICTURE the card itself, large and centred, with three dots for the streak
-   COLOUR white ground, tomato accent, green for 认识 and the answer
+   IDEA one listening card at a time: hear it, then see the English, then the Chinese, then judge
+   PICTURE the card itself, a big speaker button first, text appearing step by step, three dots for the streak
+   COLOUR white ground, tomato accent, green for 听懂了 and the answer
    TYPE Outfit for Latin, system CJK faces for Chinese
    LAYOUT single column, max 560px; card fills the middle, big buttons at the bottom within thumb reach */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#15171c);--ink:light-dark(#1b1b1f,#ecebe8);--muted:light-dark(#77747b,#9c9ba3);--line:light-dark(#ece7e3,#2b2e35);--soft:light-dark(#faf7f5,#1c1f25);--accent:light-dark(#df4f36,#ee6a50);--yes:light-dark(#18744c,#4cc58c);--no:light-dark(#c2410c,#f08a5d)}
@@ -45,12 +45,21 @@ h1{font-size:20px;font-weight:800;letter-spacing:-.01em;margin:0;color:var(--acc
 .round{font-size:13px;color:var(--muted);margin:6px 0 0;text-align:center}
 .card{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:16px;padding:28px 8px;margin-block:12px;border-radius:20px;background:var(--soft);user-select:none}
 .kind{font-size:13px;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:2px 10px}
+.play{width:96px;height:96px;border-radius:50%;border:0;background:var(--accent);color:#fff;display:grid;place-items:center;flex:none}
+.play svg{width:44px;height:44px}
+.play.playing{animation:pulse 1s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.06)}}
+@media(prefers-reduced-motion:reduce){.play.playing{animation:none}}
+.card.shown .play{width:52px;height:52px}
+.card.shown .play svg{width:24px;height:24px}
+.ask{margin:0;color:var(--muted);font-size:15px}
 .en{margin:0;font-size:clamp(22px,5.6vw,27px);line-height:1.4;font-weight:500;overflow-wrap:anywhere}
 .card.word .en{font-size:clamp(30px,9vw,40px);font-weight:700;letter-spacing:-.01em}
 .zh{margin:0;font-size:20px;line-height:1.5;color:var(--yes);font-weight:500}
 .dots{display:flex;gap:8px}
 .dots span{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--yes)}
 .dots span.on{background:var(--yes)}
+.judge-q{margin:0 0 8px;text-align:center;font-size:14px;color:var(--muted)}
 .judge{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .judge button{min-height:58px;border-radius:14px;font-size:19px;font-weight:700;border:2px solid}
 .no{background:var(--bg);color:var(--no);border-color:var(--no)!important}
@@ -81,16 +90,23 @@ h1{font-size:20px;font-weight:800;letter-spacing:-.01em;margin:0;color:var(--acc
   <p id="rRound" class="round"></p>
   <div id="card" class="card">
     <span id="kind" class="kind"></span>
-    <p id="en" class="en"></p>
+    <button id="play" class="play" type="button" aria-label="再听一遍">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+    </button>
+    <p id="ask" class="ask">先听，能听懂吗？点喇叭可以再听</p>
+    <p id="en" class="en" hidden></p>
     <p id="zh" class="zh" hidden></p>
-    <div id="dots" class="dots" aria-label="连续认识次数"></div>
+    <div id="dots" class="dots" aria-label="连续听懂次数"></div>
   </div>
-  <button id="reveal" class="primary" type="button">显示中文</button>
-  <div id="judge" class="judge" hidden>
-    <button id="forgot" class="no" type="button">忘记</button>
-    <button id="know" class="yes" type="button">认识</button>
+  <button id="step" class="primary" type="button">显示英文</button>
+  <div id="judgeBox" hidden>
+    <p class="judge-q">只按刚才听的时候算</p>
+    <div class="judge">
+      <button id="forgot" class="no" type="button">没听懂</button>
+      <button id="know" class="yes" type="button">听懂了</button>
+    </div>
   </div>
-  <p class="hint">空格：显示中文　←：忘记　→：认识</p>
+  <p class="hint">空格：下一步　R：再听　←：没听懂　→：听懂了</p>
 </section>
 
 <section id="done" class="screen" hidden>
@@ -109,7 +125,9 @@ h1{font-size:20px;font-weight:800;letter-spacing:-.01em;margin:0;color:var(--acc
   const $ = id => document.getElementById(id);
   const screens = ["home", "review", "done"];
   let days = [], sel = null;
-  let deck = [], st = null, queue = [], round = 0, cur = null, lastId = null;
+  let deck = [], st = null, queue = [], round = 0, cur = null, lastId = null, stage = 0;
+  const audio = new Audio();
+  audio.preload = "auto";
 
   const pad = n => String(n).padStart(2, "0");
   const todayIso = () => { const d = new Date(); return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); };
@@ -136,10 +154,35 @@ h1{font-size:20px;font-weight:800;letter-spacing:-.01em;margin:0;color:var(--acc
   const doneCount = () => deck.filter(it => streakOf(it) >= NEED).length;
 
   function show(name) { screens.forEach(s => { $(s).hidden = s !== name; }); window.scrollTo(0, 0); }
-
   function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
 
+  // Audio: pre-generated mp3 first; if it is missing, fall back to the browser's own English voice.
+  function speakFallback(text) {
+    if (!("speechSynthesis" in window)) return;
+    const u = new SpeechSynthesisUtterance(text.replace(/\s*\((?:v|n|adj|adv)\.\)/g, "").replace(/\bsb\b/g, "somebody").replace(/\bsth\b/g, "something"));
+    u.lang = "en-US"; u.rate = 0.95;
+    const v = speechSynthesis.getVoices().find(v => v.lang === "en-US");
+    if (v) u.voice = v;
+    u.onstart = () => $("play").classList.add("playing");
+    u.onend = u.onerror = () => $("play").classList.remove("playing");
+    speechSynthesis.cancel(); speechSynthesis.speak(u);
+  }
+  function play() {
+    if (!cur) return;
+    const item = cur;
+    audio.onerror = () => { if (cur === item) speakFallback(item.en); };
+    audio.onplaying = () => $("play").classList.add("playing");
+    audio.onended = audio.onpause = () => $("play").classList.remove("playing");
+    const src = "audio/" + sel.date + "/" + item.id + ".mp3";
+    if (!audio.src.endsWith(src)) audio.src = src;
+    audio.currentTime = 0;
+    const p = audio.play();
+    if (p && p.catch) p.catch(err => { if (err && err.name === "NotSupportedError" && cur === item) speakFallback(item.en); });
+  }
+  function stopAudio() { audio.pause(); if ("speechSynthesis" in window) speechSynthesis.cancel(); $("play").classList.remove("playing"); }
+
   function renderHome() {
+    stopAudio();
     deck = buildDeck(sel);
     st = load(sel.date);
     const total = deck.length, done = doneCount(), passed = total > 0 && done === total;
@@ -152,11 +195,11 @@ h1{font-size:20px;font-weight:800;letter-spacing:-.01em;margin:0;color:var(--acc
     const bar = el("div", "bar"); const fill = el("i"); fill.style.width = (total ? done / total * 100 : 0) + "%"; bar.append(fill); box.append(bar);
     box.append(el("p", "prog", passed ? "已全部通过 ✓" : "已过 " + done + " / " + total));
 
-    const start = el("button", "primary", passed ? "再复习一遍" : done > 0 || Object.keys(st.streak).length ? "继续复习" : "开始复习");
+    const start = el("button", "primary", passed ? "再复习一遍" : Object.keys(st.streak).length ? "继续复习" : "开始复习");
     start.type = "button";
     start.addEventListener("click", () => { if (passed) { st = { streak: {} }; save(); } startReview(); });
     box.append(start);
-    box.append(el("p", "rule", "每张卡片连续认识 " + NEED + " 次才算过，忘记的会在下一轮再出现。"));
+    box.append(el("p", "rule", "先听，再看英文和中文。只按听的时候判断，连续听懂 " + NEED + " 次才算过，没听懂的下一轮再出现。"));
 
     if (Object.keys(st.streak).length && !passed) {
       const reset = el("button", "link", "清空进度，从头开始");
@@ -170,7 +213,8 @@ h1{font-size:20px;font-weight:800;letter-spacing:-.01em;margin:0;color:var(--acc
       others.append(el("p", null, "其他日期"));
       const chips = el("div", "chips");
       days.forEach(d => {
-        const ok = (() => { const s = load(d.date), dk = buildDeck(d); return dk.length && dk.every(it => (s.streak[it.id] || 0) >= NEED); })();
+        const s = load(d.date), dk = buildDeck(d);
+        const ok = dk.length > 0 && dk.every(it => (s.streak[it.id] || 0) >= NEED);
         const c = el("button", "chip", dayLabel(d.date) + (ok ? " ✓" : ""));
         c.type = "button";
         c.setAttribute("aria-pressed", String(d === sel));
@@ -200,6 +244,17 @@ h1{font-size:20px;font-weight:800;letter-spacing:-.01em;margin:0;color:var(--acc
     $("rRound").textContent = "第 " + round + " 轮 · 本轮还剩 " + (queue.length + 1);
   }
 
+  function setStage(n) {
+    stage = n;
+    $("card").classList.toggle("shown", n > 0);
+    $("ask").hidden = n > 0;
+    $("en").hidden = n < 1;
+    $("zh").hidden = n < 2;
+    $("step").hidden = n >= 2;
+    $("step").textContent = n === 0 ? "显示英文" : "显示中文";
+    $("judgeBox").hidden = n < 2;
+  }
+
   function next() {
     if (!queue.length) {
       if (doneCount() === deck.length) { finish(); return; }
@@ -210,18 +265,17 @@ h1{font-size:20px;font-weight:800;letter-spacing:-.01em;margin:0;color:var(--acc
     $("kind").textContent = cur.kind;
     $("en").textContent = cur.en;
     $("zh").textContent = cur.zh;
-    $("zh").hidden = true;
     const dots = $("dots"); dots.textContent = "";
     for (let i = 0; i < NEED; i++) { const s = el("span"); if (i < streakOf(cur)) s.className = "on"; dots.append(s); }
-    $("reveal").hidden = false;
-    $("judge").hidden = true;
+    setStage(0);
     updateTop();
+    play();
   }
 
-  function reveal() { if (!cur || !$("zh").hidden) return; $("zh").hidden = false; $("reveal").hidden = true; $("judge").hidden = false; }
+  function advance() { if (cur && stage < 2) setStage(stage + 1); }
 
   function answer(know) {
-    if (!cur || $("zh").hidden) return;
+    if (!cur || stage < 2) return;
     st.streak[cur.id] = know ? streakOf(cur) + 1 : 0;
     save();
     lastId = cur.id;
@@ -230,22 +284,25 @@ h1{font-size:20px;font-weight:800;letter-spacing:-.01em;margin:0;color:var(--acc
 
   function finish() {
     cur = null;
-    $("doneText").textContent = dayLabel(sel.date) + "的 " + deck.length + " 张卡片都已经连续认识 " + NEED + " 次，今天的复习完成了。";
+    stopAudio();
+    $("doneText").textContent = dayLabel(sel.date) + "的 " + deck.length + " 张卡片都已经连续听懂 " + NEED + " 次，今天的复习完成了。";
     show("done");
   }
 
-  $("reveal").addEventListener("click", reveal);
-  $("card").addEventListener("click", reveal);
+  $("play").addEventListener("click", e => { e.stopPropagation(); play(); });
+  $("step").addEventListener("click", advance);
   $("know").addEventListener("click", () => answer(true));
   $("forgot").addEventListener("click", () => answer(false));
   $("quit").addEventListener("click", () => { cur = null; renderHome(); });
   $("back").addEventListener("click", renderHome);
   document.addEventListener("keydown", e => {
     if ($("review").hidden) return;
-    if (e.key === " " || e.key === "Enter") { e.preventDefault(); if ($("zh").hidden) reveal(); }
+    if (e.key === " " || e.key === "Enter") { e.preventDefault(); advance(); }
+    else if (e.key === "r" || e.key === "R") play();
     else if (e.key === "ArrowLeft" || e.key === "1") answer(false);
     else if (e.key === "ArrowRight" || e.key === "2") answer(true);
   });
+  if ("speechSynthesis" in window) speechSynthesis.getVoices();
 
   fetch("days.json", { cache: "no-cache" })
     .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
