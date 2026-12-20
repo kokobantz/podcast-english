@@ -4,4 +4,5 @@
 
 | 日期 | 节目 | 标题 | 话题 | 第一遍理解度 | 笔记 |
 |---|---|---|---|---|---|
+| 2026-12-20 | TED | The science behind dramatically better conversations | 心理 / 沟通 | 80% 以上 | [笔记](2026-12-20-ted-better-conversations.md) |
 | 2026-12-03 | TED | Who should profit when AI comes to town? | 科技 / 经济 | 50% | [笔记](2026-12-03-ted-who-should-profit-ai.md) |
