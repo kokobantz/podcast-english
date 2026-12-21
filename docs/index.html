@@ -10,7 +10,7 @@
 <style>
 /* VOICE everyday study, as quiet as possible
    IDEA one listening card at a time: hear it, then see the English, then the Chinese, then judge
-   PICTURE the card itself, a big speaker button first, text appearing step by step, three dots for the streak
+   PICTURE the card itself, a big speaker button first, text appearing step by step, dots for the streak (only on cards you have missed)
    COLOUR white ground, tomato accent, green for 听懂了 and the answer
    TYPE Outfit for Latin, system CJK faces for Chinese
    LAYOUT single column, max 560px; card fills the middle, big buttons at the bottom within thumb reach */
@@ -121,7 +121,7 @@ h1{font-size:20px;font-weight:800;letter-spacing:-.01em;margin:0;color:var(--acc
 
 <script>
 {
-  const NEED = 3;
+  const AFTER_MISS = 2; // a card heard right the first time passes at once; once missed, it needs this many right in a row
   const AUDIO_VER = 2; // bump when audio is regenerated, so phones don't keep the old cached files
   const $ = id => document.getElementById(id);
   const screens = ["home", "review", "done"];
@@ -143,7 +143,22 @@ h1{font-size:20px;font-weight:800;letter-spacing:-.01em;margin:0;color:var(--acc
   function dayLabel(iso) { const [, m, d] = parts(iso); const r = relLabel(iso); return m + "月" + d + "日" + (r ? " · " + r : ""); }
 
   const key = d => "podcast-review:" + d;
-  function load(d) { try { const v = JSON.parse(localStorage.getItem(key(d))); if (v && v.streak) return v; } catch (e) {} return { streak: {} }; }
+  const fresh = () => ({ streak: {}, missed: {}, passed: {} });
+  function load(d) {
+    try {
+      const v = JSON.parse(localStorage.getItem(key(d)));
+      if (v && v.streak) {
+        if (!v.passed) { // progress saved under the old "3 in a row" rule
+          v.passed = {}; v.missed = {};
+          Object.keys(v.streak).forEach(id => { if (v.streak[id] >= 3) v.passed[id] = true; else v.missed[id] = true; });
+        }
+        v.missed = v.missed || {};
+        return v;
+      }
+    } catch (e) {}
+    return fresh();
+  }
+  const touched = s => Object.keys(s.passed).length + Object.keys(s.missed).length > 0;
   function save() { try { localStorage.setItem(key(sel.date), JSON.stringify(st)); } catch (e) {} }
 
   function buildDeck(day) {
@@ -152,7 +167,8 @@ h1{font-size:20px;font-weight:800;letter-spacing:-.01em;margin:0;color:var(--acc
     return s.concat(w);
   }
   const streakOf = it => st.streak[it.id] || 0;
-  const doneCount = () => deck.filter(it => streakOf(it) >= NEED).length;
+  const isPassed = it => !!st.passed[it.id];
+  const doneCount = () => deck.filter(isPassed).length;
 
   function show(name) { screens.forEach(s => { $(s).hidden = s !== name; }); window.scrollTo(0, 0); }
   function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
@@ -196,16 +212,16 @@ h1{font-size:20px;font-weight:800;letter-spacing:-.01em;margin:0;color:var(--acc
     const bar = el("div", "bar"); const fill = el("i"); fill.style.width = (total ? done / total * 100 : 0) + "%"; bar.append(fill); box.append(bar);
     box.append(el("p", "prog", passed ? "已全部通过 ✓" : "已过 " + done + " / " + total));
 
-    const start = el("button", "primary", passed ? "再复习一遍" : Object.keys(st.streak).length ? "继续复习" : "开始复习");
+    const start = el("button", "primary", passed ? "再复习一遍" : touched(st) ? "继续复习" : "开始复习");
     start.type = "button";
-    start.addEventListener("click", () => { if (passed) { st = { streak: {} }; save(); } startReview(); });
+    start.addEventListener("click", () => { if (passed) { st = fresh(); save(); } startReview(); });
     box.append(start);
-    box.append(el("p", "rule", "先听，再看英文和中文。只按听的时候判断，连续听懂 " + NEED + " 次才算过，没听懂的下一轮再出现。"));
+    box.append(el("p", "rule", "先听，再看英文和中文。只按听的时候判断：第一次就听懂的直接过；没听懂过的，之后要连续听懂 " + AFTER_MISS + " 次才算过。"));
 
-    if (Object.keys(st.streak).length && !passed) {
+    if (touched(st) && !passed) {
       const reset = el("button", "link", "清空进度，从头开始");
       reset.type = "button";
-      reset.addEventListener("click", () => { st = { streak: {} }; save(); renderHome(); });
+      reset.addEventListener("click", () => { st = fresh(); save(); renderHome(); });
       box.append(reset);
     }
 
@@ -215,7 +231,7 @@ h1{font-size:20px;font-weight:800;letter-spacing:-.01em;margin:0;color:var(--acc
       const chips = el("div", "chips");
       days.forEach(d => {
         const s = load(d.date), dk = buildDeck(d);
-        const ok = dk.length > 0 && dk.every(it => (s.streak[it.id] || 0) >= NEED);
+        const ok = dk.length > 0 && dk.every(it => s.passed[it.id]);
         const c = el("button", "chip", dayLabel(d.date) + (ok ? " ✓" : ""));
         c.type = "button";
         c.setAttribute("aria-pressed", String(d === sel));
@@ -231,7 +247,7 @@ h1{font-size:20px;font-weight:800;letter-spacing:-.01em;margin:0;color:var(--acc
   function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 
   function newRound() {
-    queue = shuffle(deck.filter(it => streakOf(it) < NEED));
+    queue = shuffle(deck.filter(it => !isPassed(it)));
     if (queue.length > 1 && queue[0].id === lastId) { [queue[0], queue[1]] = [queue[1], queue[0]]; }
     round++;
   }
@@ -267,7 +283,7 @@ h1{font-size:20px;font-weight:800;letter-spacing:-.01em;margin:0;color:var(--acc
     $("en").textContent = cur.en;
     $("zh").textContent = cur.zh;
     const dots = $("dots"); dots.textContent = "";
-    for (let i = 0; i < NEED; i++) { const s = el("span"); if (i < streakOf(cur)) s.className = "on"; dots.append(s); }
+    if (st.missed[cur.id]) for (let i = 0; i < AFTER_MISS; i++) { const s = el("span"); if (i < streakOf(cur)) s.className = "on"; dots.append(s); }
     setStage(0);
     updateTop();
     play();
@@ -277,7 +293,9 @@ h1{font-size:20px;font-weight:800;letter-spacing:-.01em;margin:0;color:var(--acc
 
   function answer(know) {
     if (!cur || stage < 2) return;
-    st.streak[cur.id] = know ? streakOf(cur) + 1 : 0;
+    if (!know) { st.missed[cur.id] = true; st.streak[cur.id] = 0; }
+    else if (!st.missed[cur.id]) st.passed[cur.id] = true;
+    else { st.streak[cur.id] = streakOf(cur) + 1; if (st.streak[cur.id] >= AFTER_MISS) st.passed[cur.id] = true; }
     save();
     lastId = cur.id;
     next();
@@ -286,7 +304,7 @@ h1{font-size:20px;font-weight:800;letter-spacing:-.01em;margin:0;color:var(--acc
   function finish() {
     cur = null;
     stopAudio();
-    $("doneText").textContent = dayLabel(sel.date) + "的 " + deck.length + " 张卡片都已经连续听懂 " + NEED + " 次，今天的复习完成了。";
+    $("doneText").textContent = dayLabel(sel.date) + "的 " + deck.length + " 张卡片都过了，今天的复习完成了。";
     show("done");
   }
 
