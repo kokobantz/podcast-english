@@ -28,6 +28,15 @@ h1{font-size:20px;font-weight:800;letter-spacing:-.01em;margin:0;color:var(--acc
 .home-main{flex:1;display:flex;flex-direction:column;gap:18px;padding-block:18px}
 .panel{display:flex;flex-direction:column;gap:12px;padding:18px;border-radius:20px;background:var(--soft)}
 .ptitle{font-size:22px;font-weight:800;letter-spacing:-.01em;margin:0}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:40px}
+.acct{display:flex;align-items:center;gap:8px;min-height:40px;padding:4px 12px 4px 4px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:14px}
+.acct.signin{padding:6px 14px;font-weight:700;color:var(--accent);border-color:var(--accent)}
+.acct img,.acct .ava{width:30px;height:30px;border-radius:50%;flex:none;object-fit:cover}
+.acct .ava{display:grid;place-items:center;background:var(--accent);color:#fff;font-weight:700}
+.acct small{color:var(--muted);font-size:12px;white-space:nowrap}
+dialog .sub{margin:0 0 14px;color:var(--muted);font-size:15px;overflow-wrap:anywhere}
+dialog .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+dialog .primary.soft{background:var(--bg);color:var(--accent);border:2px solid var(--accent)}
 .phead{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .info{width:40px;height:40px;margin:-8px -8px -8px 0;border:0;background:none;color:var(--muted);display:grid;place-items:center;border-radius:50%}
 .info svg{width:22px;height:22px}
@@ -105,11 +114,12 @@ dialog .primary{min-height:48px;font-size:17px}
 <body>
 
 <section id="home" class="screen">
-  <h1>听力复习</h1>
+  <header class="top"><h1>听力复习</h1><div id="account"></div></header>
   <div class="home-main" id="homeMain">
     <p class="msg">正在加载……</p>
   </div>
   <input id="importFile" type="file" accept="application/json,.json" hidden>
+  <dialog id="acctDlg"><h3 id="acctName"></h3><p id="acctMail" class="sub"></p><p id="acctSync" class="sub"></p><div class="row"><button id="signOut" class="primary soft" type="button">退出登录</button><form method="dialog"><button class="primary" type="submit" style="width:100%">好的</button></form></div></dialog>
   <dialog id="info"><h3 id="infoTitle"></h3><ul id="infoBody"></ul><form method="dialog"><button class="primary" type="submit">知道了</button></form></dialog>
 </section>
 
@@ -182,7 +192,7 @@ dialog .primary{min-height:48px;font-size:17px}
 
   // ---------- storage ----------
   const get = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
-  const put = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+  const put = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} markDirty(); };
 
   // By-episode progress: just gets through one episode, keeps no memory.
   const epKey = d => "podcast-review:" + d;
@@ -204,7 +214,7 @@ dialog .primary{min-height:48px;font-size:17px}
   // Daily review: one memory record per card across every episode.
   const SRS = "podcast-srs";
   let srs = null;
-  function loadSrs() { const v = get(SRS) || {}; return { cards: v.cards || {}, plan: v.plan || null, checkins: v.checkins || [], count: v.count || 50 }; }
+  function loadSrs() { const v = get(SRS) || {}; return { cards: v.cards || {}, plan: v.plan || null, checkins: v.checkins || [], count: v.count || 50, countAt: v.countAt || 0 }; }
   const saveSrs = () => put(SRS, srs);
 
   function cardsOf(day) {
@@ -340,7 +350,7 @@ dialog .primary{min-height:48px;font-size:17px}
     row.append(el("span", "label", "每天复习多少张"));
     const chips = el("div", "chips");
     COUNTS.forEach(n => {
-      const c = btn("chip", n + " 张", () => { srs.count = n; if (!planDone(p) || n > p.ids.length) { p.size = n; refill(p); } saveSrs(); renderHome(); });
+      const c = btn("chip", n + " 张", () => { srs.count = n; srs.countAt = Date.now(); if (!planDone(p) || n > p.ids.length) { p.size = n; refill(p); } saveSrs(); renderHome(); });
       c.setAttribute("aria-pressed", String(srs.count === n));
       chips.append(c);
     });
@@ -361,7 +371,7 @@ dialog .primary{min-height:48px;font-size:17px}
     sec.append(head("按集复习", [
       "把某一集的卡片全部过一遍，不记录熟练度，也不影响每日复习。",
       "第一次就听懂的直接过；没听懂过的，要再连续听懂 " + AFTER_MISS + " 次才过。",
-      "进度只存在这台设备的浏览器里，可以在页面最下面导出备份。"
+      "用 Google 登录后，进度会同步到云端，换设备也不会丢；没登录时只存在这台设备的浏览器里。"
     ]));
     if (days.length > 1) {
       const chips = el("div", "chips");
@@ -412,9 +422,109 @@ dialog .primary{min-height:48px;font-size:17px}
       const keys = Object.keys(data).filter(k => k.startsWith("podcast-") && typeof data[k] === "string");
       if (!keys.length) throw new Error("empty");
       keys.forEach(k => localStorage.setItem(k, data[k]));
+      markDirty();
       srs = loadSrs(); renderHome(); alert("进度已导入。");
     }).catch(() => alert("这个文件读不出来，确认是导出的进度文件。"));
   });
+
+  // ---------- cloud sync: signed in with Google, progress lives in Firestore users/{uid};
+  // the browser keeps its own copy, so review works offline and catches up later ----------
+  // Public web config of Firebase project julian-prj (not a secret; access is guarded by the rules in firestore.rules)
+  const FIREBASE = {
+    apiKey: "AIzaSyDMcH6-jN2xa4M9AOEHXklvPnh_yJoaDFg",
+    authDomain: "julian-prj.firebaseapp.com",
+    projectId: "julian-prj",
+    storageBucket: "julian-prj.firebasestorage.app",
+    messagingSenderId: "945046054107",
+    appId: "1:945046054107:web:815c57bb06868a20c2d8fe"
+  };
+  const FB_VER = "12.7.0";
+  let cloud = null, dirty = false, timer = null, syncText = "";
+
+  function snapshot() {
+    const d = {};
+    for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.startsWith("podcast-")) d[k] = localStorage.getItem(k); }
+    return d;
+  }
+  // Two copies of one key (this device, cloud) -> one. Never throws away a card answer that either side has.
+  function mergeKey(k, a, b) {
+    if (a == null) return b; if (b == null) return a;
+    let x, y; try { x = JSON.parse(a); y = JSON.parse(b); } catch (e) { return b; }
+    if (k === SRS) {
+      const cards = Object.assign({}, y.cards || {});
+      Object.entries(x.cards || {}).forEach(([id, m]) => { const o = cards[id]; if (!o || (m.n || 0) > (o.n || 0)) cards[id] = m; });
+      const checkins = Array.from(new Set((x.checkins || []).concat(y.checkins || []))).sort();
+      const answered = q => Object.keys((q && q.first) || {}).length;
+      const pa = x.plan, pb = y.plan;
+      const plan = !pa ? pb : !pb ? pa : pa.date !== pb.date ? (pa.date > pb.date ? pa : pb) : (answered(pa) >= answered(pb) ? pa : pb);
+      const c = (x.countAt || 0) >= (y.countAt || 0) ? x : y;
+      return JSON.stringify({ cards, checkins, plan, count: c.count || 50, countAt: c.countAt || 0 });
+    }
+    const score = v => Object.keys(v.passed || {}).length * 2 + Object.keys(v.missed || {}).length;
+    return score(x) >= score(y) ? a : b;
+  }
+  function setSync(s) { syncText = s; if ($("acctSync")) $("acctSync").textContent = s; const sm = document.querySelector(".acct small"); if (sm) sm.textContent = s; }
+  function markDirty() { if (!cloud || !cloud.user) return; dirty = true; clearTimeout(timer); timer = setTimeout(push, 1500); }
+  async function push() {
+    if (!cloud || !cloud.user) return;
+    clearTimeout(timer); dirty = false;
+    setSync("同步中…");
+    try { await cloud.fs.setDoc(cloud.ref, { data: snapshot(), updated: cloud.fs.serverTimestamp() }); setSync("已同步"); }
+    catch (e) { dirty = true; setSync("同步失败，稍后会重试"); }
+  }
+  async function pullMerge() {
+    setSync("同步中…");
+    const snap = await cloud.fs.getDoc(cloud.ref);
+    const remote = snap.exists() ? (snap.data().data || {}) : {};
+    const local = snapshot();
+    new Set(Object.keys(remote).concat(Object.keys(local))).forEach(k => {
+      const v = mergeKey(k, local[k], remote[k]);
+      if (v != null) localStorage.setItem(k, v);
+    });
+    srs = loadSrs();
+    if (!$("review").hidden) sess = mode === "daily" ? srs.plan : loadEp(sel.date);
+    else if (!$("home").hidden && days.length) renderHome();
+    await push();
+  }
+  function renderAccount() {
+    const box = $("account"); box.textContent = "";
+    if (!cloud) return;
+    if (!cloud.user) { box.append(btn("acct signin", "用 Google 登录", signIn)); return; }
+    const u = cloud.user, b = btn("acct", null, () => { $("acctName").textContent = u.displayName || "已登录"; $("acctMail").textContent = u.email || ""; $("acctSync").textContent = syncText; $("acctDlg").showModal(); });
+    if (u.photoURL) { const img = el("img"); img.src = u.photoURL; img.alt = ""; img.referrerPolicy = "no-referrer"; b.append(img); }
+    else b.append(el("span", "ava", (u.displayName || u.email || "?").slice(0, 1).toUpperCase()));
+    b.append(el("small", null, syncText));
+    b.setAttribute("aria-label", "账号与同步");
+    box.append(b);
+  }
+  async function signIn() {
+    const A = cloud.auth, P = new A.GoogleAuthProvider();
+    try { await A.signInWithPopup(cloud.a, P); }
+    catch (e) {
+      const c = e && e.code;
+      if (c === "auth/popup-blocked" || c === "auth/operation-not-supported-in-this-environment") A.signInWithRedirect(cloud.a, P);
+      else if (c !== "auth/popup-closed-by-user" && c !== "auth/cancelled-popup-request") alert("登录没成功：" + (c || e));
+    }
+  }
+  $("signOut").addEventListener("click", async () => { if (dirty) await push(); await cloud.auth.signOut(cloud.a); $("acctDlg").close(); });
+  document.addEventListener("visibilitychange", () => { if (document.hidden && dirty) push(); });
+  window.addEventListener("online", () => { if (dirty) push(); });
+  async function initCloud() {
+    if (!FIREBASE) return;
+    try {
+      const base = "https://www.gstatic.com/firebasejs/" + FB_VER + "/";
+      const [app, auth, fs] = await Promise.all(["firebase-app.js", "firebase-auth.js", "firebase-firestore.js"].map(f => import(base + f)));
+      const a = app.initializeApp(FIREBASE);
+      cloud = { app: a, a: auth.getAuth(a), auth, fs, db: fs.getFirestore(a), user: null, ref: null };
+      auth.onAuthStateChanged(cloud.a, u => {
+        cloud.user = u; cloud.ref = u ? fs.doc(cloud.db, "users", u.uid) : null;
+        syncText = ""; renderAccount();
+        if (u) pullMerge().catch(() => setSync("同步失败，稍后会重试"));
+      });
+      auth.getRedirectResult(cloud.a).catch(() => {});
+    } catch (e) { cloud = null; }
+    renderAccount();
+  }
 
   // ---------- review ----------
   const kOf = it => mode === "daily" ? it.cid : it.id;
@@ -519,6 +629,7 @@ dialog .primary{min-height:48px;font-size:17px}
       const t = todayIso();
       sel = days.find(d => d.date < t) || days[0];
       renderHome();
+      initCloud();
     })
     .catch(() => { $("homeMain").textContent = ""; $("homeMain").append(el("p", "msg", "没加载到复习内容，刷新一下试试。")); });
 }
