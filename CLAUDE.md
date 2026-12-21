@@ -39,7 +39,7 @@ vocab-bank.md              所有集数的生词总表（每次整理时追加�
 episodes/README.md         所有集数的索引
 episodes/*.md              每一集的复习笔记
 templates/episode-note.md  单集笔记模板
-docs/index.html            复习网站页面（先听后看：听音频 → 英文 → 中文 → 听懂了/没听懂，连续听懂 3 次才算过，默认复习昨天的内容，进度存在浏览器里）
+docs/index.html            复习网站页面（先听后看：听音频 → 英文 → 中文 → 听懂了/没听懂，第一次就听懂的直接过，没听懂过的要再连续听懂 2 次才算过，默认复习昨天的内容，进度存在浏览器里）
 docs/days.json             复习网站的数据，每天一条（每次整理时追加）
 docs/audio/<日期>/*.mp3     每张卡片的音频（s0… 句子，w0… 单词），由 scripts/make_audio.py 生成
 scripts/make_audio.py      用 edge-tts 生成音频，只补缺的文件
