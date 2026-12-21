@@ -4,12 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#df4f36">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="听力复习">
 <title>听力复习</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday study, as quiet as possible
-   IDEA one listening card at a time: hear it, then see the English, then the Chinese, then judge
+   IDEA one listening card at a time: hear it, then see the English, then the Chinese, then judge;
+        home has a daily review (spaced repetition over every episode, with check-ins) and a by-episode review (no memory)
    PICTURE the card itself, a big speaker button first, text appearing step by step, dots for the streak (only on cards you have missed)
    COLOUR white ground, tomato accent, green for 听懂了 and the answer
    TYPE Outfit for Latin, system CJK faces for Chinese
@@ -22,7 +25,27 @@ body{background:var(--bg);color:var(--ink);font:16px/1.55 "Outfit","PingFang SC"
 button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .screen{min-height:100%;max-width:560px;margin:0 auto;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top,0px) + 20px) max(16px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 20px) max(16px,env(safe-area-inset-left,0px))}
 h1{font-size:20px;font-weight:800;letter-spacing:-.01em;margin:0;color:var(--accent)}
-.home-main{flex:1;display:flex;flex-direction:column;justify-content:center;gap:14px;padding-block:24px}
+.home-main{flex:1;display:flex;flex-direction:column;gap:18px;padding-block:18px}
+.panel{display:flex;flex-direction:column;gap:12px;padding:18px;border-radius:20px;background:var(--soft)}
+.ptitle{font-size:22px;font-weight:800;letter-spacing:-.01em;margin:0}
+.panel .title{font-size:clamp(20px,5.6vw,26px)}
+.streak{margin:0;font-size:15px}
+.week{display:flex;gap:4px}
+.week span{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px}
+.week i{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-style:normal}
+.week i.on{background:var(--yes);border-color:var(--yes)}
+.week i.on::after{content:"";width:10px;height:6px;border:solid #fff;border-width:0 0 2.5px 2.5px;transform:translateY(-2px) rotate(-45deg)}
+.week b{font-weight:400;font-size:12px;color:var(--muted)}
+.week .today i:not(.on){border-color:var(--accent)}
+.week .today b{color:var(--accent);font-weight:700}
+.countrow{display:flex;flex-direction:column;gap:8px}
+.panel .chip{min-height:36px;padding:4px 12px}
+.panel .rule{text-align:left;font-size:13px}
+.label{font-size:14px;color:var(--muted);white-space:nowrap}
+.stats{margin:0;font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.primary.soft{background:var(--bg);color:var(--accent);border:2px solid var(--accent)}
+.backup{display:flex;justify-content:center;gap:8px}
+.rule.small{font-size:12px;margin:0}
 .when{font-size:15px;color:var(--muted);margin:0}
 .title{font-size:clamp(26px,7vw,34px);line-height:1.12;letter-spacing:-.02em;font-weight:700;margin:0}
 .meta{color:var(--muted);margin:0}
@@ -32,9 +55,7 @@ h1{font-size:20px;font-weight:800;letter-spacing:-.01em;margin:0;color:var(--acc
 .primary{width:100%;min-height:58px;border:0;border-radius:14px;background:var(--accent);color:#fff;font-size:19px;font-weight:700}
 .primary:active{transform:scale(.99)}
 .link{background:none;border:0;color:var(--muted);font-size:14px;padding:10px;text-decoration:underline;text-underline-offset:3px}
-.rule{color:var(--muted);font-size:14px;margin:6px 0 0;text-align:center}
-.others{margin-top:26px;border-top:1px solid var(--line);padding-top:14px}
-.others p{margin:0 0 8px;font-size:14px;color:var(--muted)}
+.rule{color:var(--muted);font-size:14px;margin:0;text-align:center}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{min-height:40px;padding:6px 14px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:14px;white-space:nowrap}
 .chip[aria-pressed=true]{border-color:var(--accent);color:var(--accent);font-weight:700}
@@ -79,6 +100,7 @@ h1{font-size:20px;font-weight:800;letter-spacing:-.01em;margin:0;color:var(--acc
   <div class="home-main" id="homeMain">
     <p class="msg">正在加载……</p>
   </div>
+  <input id="importFile" type="file" accept="application/json,.json" hidden>
 </section>
 
 <section id="review" class="screen" hidden>
@@ -113,7 +135,7 @@ h1{font-size:20px;font-weight:800;letter-spacing:-.01em;margin:0;color:var(--acc
   <h1>听力复习</h1>
   <div class="done-main">
     <div class="check"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
-    <h2 class="title">全部通过</h2>
+    <h2 id="doneTitle" class="title">全部通过</h2>
     <p id="doneText" class="meta"></p>
   </div>
   <button id="back" class="primary" type="button">返回</button>
@@ -121,19 +143,24 @@ h1{font-size:20px;font-weight:800;letter-spacing:-.01em;margin:0;color:var(--acc
 
 <script>
 {
-  const AFTER_MISS = 2; // a card heard right the first time passes at once; once missed, it needs this many right in a row
+  const AFTER_MISS = 2; // in one sitting: a card heard right the first time passes at once; once missed, it needs this many right in a row
+  const STEPS = [1, 2, 4, 7, 15, 30]; // daily review: days until a card comes back at each level; right at the last level = mastered, never shown again
+  const COUNTS = [30, 50, 60, 70, 80, 100];
+  const MORE = 20;
   const AUDIO_VER = 2; // bump when audio is regenerated, so phones don't keep the old cached files
   const $ = id => document.getElementById(id);
   const screens = ["home", "review", "done"];
-  let days = [], sel = null;
-  let deck = [], st = null, queue = [], round = 0, cur = null, lastId = null, stage = 0;
+  let days = [], sel = null, all = [], byCid = {};
+  let mode = "ep", deck = [], sess = null, queue = [], round = 0, cur = null, lastId = null, stage = 0;
   const audio = new Audio();
   audio.preload = "auto";
 
+  // ---------- dates ----------
   const pad = n => String(n).padStart(2, "0");
-  const todayIso = () => { const d = new Date(); return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); };
+  const isoOf = d => d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+  const todayIso = () => isoOf(new Date());
   const parts = iso => iso.split("-").map(Number);
-
+  const addDays = (iso, n) => { const [y, m, d] = parts(iso); return isoOf(new Date(y, m - 1, d + n)); };
   function relLabel(iso) {
     const [y, m, d] = parts(iso);
     const t = new Date(); const t0 = new Date(t.getFullYear(), t.getMonth(), t.getDate());
@@ -141,39 +168,91 @@ h1{font-size:20px;font-weight:800;letter-spacing:-.01em;margin:0;color:var(--acc
     return diff === 0 ? "今天" : diff === 1 ? "昨天" : diff === 2 ? "前天" : diff > 2 ? diff + " 天前" : "";
   }
   function dayLabel(iso) { const [, m, d] = parts(iso); const r = relLabel(iso); return m + "月" + d + "日" + (r ? " · " + r : ""); }
+  const shortDate = iso => { const [, m, d] = parts(iso); return m + "月" + d + "日"; };
 
-  const key = d => "podcast-review:" + d;
-  const fresh = () => ({ streak: {}, missed: {}, passed: {} });
-  function load(d) {
-    try {
-      const v = JSON.parse(localStorage.getItem(key(d)));
-      if (v && v.streak) {
-        if (!v.passed) { // progress saved under the old "3 in a row" rule
-          v.passed = {}; v.missed = {};
-          Object.keys(v.streak).forEach(id => { if (v.streak[id] >= 3) v.passed[id] = true; else v.missed[id] = true; });
-        }
-        v.missed = v.missed || {};
-        return v;
+  // ---------- storage ----------
+  const get = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
+  const put = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+
+  // By-episode progress: just gets through one episode, keeps no memory.
+  const epKey = d => "podcast-review:" + d;
+  const freshEp = () => ({ streak: {}, missed: {}, passed: {} });
+  function loadEp(d) {
+    const v = get(epKey(d));
+    if (v && v.streak) {
+      if (!v.passed) { // saved under the old "3 in a row" rule
+        v.passed = {}; v.missed = {};
+        Object.keys(v.streak).forEach(id => { if (v.streak[id] >= 3) v.passed[id] = true; else v.missed[id] = true; });
       }
-    } catch (e) {}
-    return fresh();
+      v.missed = v.missed || {};
+      return v;
+    }
+    return freshEp();
   }
   const touched = s => Object.keys(s.passed).length + Object.keys(s.missed).length > 0;
-  function save() { try { localStorage.setItem(key(sel.date), JSON.stringify(st)); } catch (e) {} }
 
-  function buildDeck(day) {
+  // Daily review: one memory record per card across every episode.
+  const SRS = "podcast-srs";
+  let srs = null;
+  function loadSrs() { const v = get(SRS) || {}; return { cards: v.cards || {}, plan: v.plan || null, checkins: v.checkins || [], count: v.count || 50 }; }
+  const saveSrs = () => put(SRS, srs);
+
+  function cardsOf(day) {
     const s = (day.sentences || []).map((p, i) => ({ id: "s" + i, kind: "句子", en: p[0], zh: p[1] }));
     const w = (day.words || []).map((p, i) => ({ id: "w" + i, kind: "单词", en: p[0], zh: p[1] }));
-    return s.concat(w);
+    return s.concat(w).map(c => Object.assign(c, { date: day.date, cid: day.date + "/" + c.id }));
   }
-  const streakOf = it => st.streak[it.id] || 0;
-  const isPassed = it => !!st.passed[it.id];
-  const doneCount = () => deck.filter(isPassed).length;
 
+  // Cards that are due come first (earliest due, then weakest); then cards never studied, oldest episode first.
+  // Today's episode is left out: it was just heard, so a right answer would mean little.
+  function pick(n, exclude, today) {
+    const due = all.filter(c => { const m = srs.cards[c.cid]; return m && !m.done && m.due <= today && !exclude.has(c.cid); })
+      .sort((a, b) => { const x = srs.cards[a.cid], y = srs.cards[b.cid]; return x.due.localeCompare(y.due) || x.lv - y.lv; });
+    const unseen = all.filter(c => !srs.cards[c.cid] && c.date < today && !exclude.has(c.cid));
+    return due.concat(unseen).slice(0, n);
+  }
+  function refill(p) {
+    const ok = p.ids.filter(id => byCid[id]);
+    const answered = ok.filter(id => id in p.first), pending = ok.filter(id => !(id in p.first));
+    let ids = answered.concat(pending.slice(0, Math.max(0, p.size - answered.length)));
+    if (ids.length < p.size) ids = ids.concat(pick(p.size - ids.length, new Set(ids), p.date).map(c => c.cid));
+    p.ids = ids;
+  }
+  function ensurePlan() {
+    const t = todayIso();
+    if (!srs.plan || srs.plan.date !== t) srs.plan = { date: t, size: srs.count, ids: [], first: {}, streak: {}, missed: {}, passed: {} };
+    refill(srs.plan);
+    saveSrs();
+    return srs.plan;
+  }
+  const planDone = p => p.ids.length > 0 && p.ids.every(id => p.passed[id]);
+
+  function remember(cid, know) {
+    const t = todayIso(), old = srs.cards[cid];
+    const m = old || { lv: 0, n: 0, miss: 0 };
+    m.n++;
+    if (!know) { m.lv = 0; m.miss++; m.due = addDays(t, STEPS[0]); }
+    else if (!old) { m.lv = 1; m.due = addDays(t, STEPS[1]); }
+    else if (m.lv + 1 >= STEPS.length) { m.done = true; m.due = null; }
+    else { m.lv++; m.due = addDays(t, STEPS[m.lv]); }
+    srs.cards[cid] = m;
+  }
+
+  function checkinStreak() {
+    const set = new Set(srs.checkins);
+    let d = todayIso(); if (!set.has(d)) d = addDays(d, -1);
+    let n = 0; while (set.has(d)) { n++; d = addDays(d, -1); }
+    return n;
+  }
+
+  // ---------- helpers ----------
   function show(name) { screens.forEach(s => { $(s).hidden = s !== name; }); window.scrollTo(0, 0); }
   function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function btn(cls, text, fn) { const b = el("button", cls, text); b.type = "button"; b.addEventListener("click", fn); return b; }
+  function bar(frac) { const b = el("div", "bar"), f = el("i"); f.style.width = (frac * 100) + "%"; b.append(f); return b; }
+  function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 
-  // Audio: pre-generated mp3 first; if it is missing, fall back to the browser's own English voice.
+  // ---------- audio: pre-generated mp3 first, the browser's own English voice if it is missing ----------
   function speakFallback(text) {
     if (!("speechSynthesis" in window)) return;
     const u = new SpeechSynthesisUtterance(text.replace(/\s*\((?:v|n|adj|adv)\.\)/g, "").replace(/\bsb\b/g, "somebody").replace(/\bsth\b/g, "something"));
@@ -190,7 +269,7 @@ h1{font-size:20px;font-weight:800;letter-spacing:-.01em;margin:0;color:var(--acc
     audio.onerror = () => { if (cur === item) speakFallback(item.en); };
     audio.onplaying = () => $("play").classList.add("playing");
     audio.onended = audio.onpause = () => $("play").classList.remove("playing");
-    const src = "audio/" + sel.date + "/" + item.id + ".mp3?v=" + AUDIO_VER;
+    const src = "audio/" + item.date + "/" + item.id + ".mp3?v=" + AUDIO_VER;
     if (!audio.src.endsWith(src)) audio.src = src;
     audio.currentTime = 0;
     const p = audio.play();
@@ -198,69 +277,133 @@ h1{font-size:20px;font-weight:800;letter-spacing:-.01em;margin:0;color:var(--acc
   }
   function stopAudio() { audio.pause(); if ("speechSynthesis" in window) speechSynthesis.cancel(); $("play").classList.remove("playing"); }
 
-  function renderHome() {
-    stopAudio();
-    deck = buildDeck(sel);
-    st = load(sel.date);
-    const total = deck.length, done = doneCount(), passed = total > 0 && done === total;
-    const nS = (sel.sentences || []).length, nW = (sel.words || []).length;
-    const box = $("homeMain");
-    box.textContent = "";
-    box.append(el("p", "when", "复习 " + dayLabel(sel.date) + "的内容"));
-    box.append(el("h2", "title", sel.title));
-    box.append(el("p", "meta", [sel.show, nS + " 个句子", nW + " 个单词"].filter(Boolean).join(" · ")));
-    const bar = el("div", "bar"); const fill = el("i"); fill.style.width = (total ? done / total * 100 : 0) + "%"; bar.append(fill); box.append(bar);
-    box.append(el("p", "prog", passed ? "已全部通过 ✓" : "已过 " + done + " / " + total));
+  // ---------- home ----------
+  function renderDaily(box) {
+    const p = ensurePlan(), t = todayIso();
+    const sec = el("section", "panel");
+    sec.append(el("h2", "ptitle", "每日复习"));
 
-    const start = el("button", "primary", passed ? "再复习一遍" : touched(st) ? "继续复习" : "开始复习");
-    start.type = "button";
-    start.addEventListener("click", () => { if (passed) { st = fresh(); save(); } startReview(); });
-    box.append(start);
-    box.append(el("p", "rule", "先听，再看英文和中文。只按听的时候判断：第一次就听懂的直接过；没听懂过的，之后要连续听懂 " + AFTER_MISS + " 次才算过。"));
+    const streak = checkinStreak();
+    sec.append(el("p", "streak", streak ? "已连续签到 " + streak + " 天 · 累计 " + srs.checkins.length + " 天" : srs.checkins.length ? "累计签到 " + srs.checkins.length + " 天，今天做完就重新开始连续签到" : "做完今天的复习就算签到"));
+    const week = el("div", "week"), names = "日一二三四五六", set = new Set(srs.checkins);
+    for (let i = 6; i >= 0; i--) {
+      const d = addDays(t, -i), [y, m, dd] = parts(d);
+      const s = el("span", i === 0 ? "today" : null), dot = el("i", set.has(d) ? "on" : null);
+      s.append(dot, el("b", null, i === 0 ? "今天" : names[new Date(y, m - 1, dd).getDay()]));
+      week.append(s);
+    }
+    sec.append(week);
 
-    if (touched(st) && !passed) {
-      const reset = el("button", "link", "清空进度，从头开始");
-      reset.type = "button";
-      reset.addEventListener("click", () => { st = fresh(); save(); renderHome(); });
-      box.append(reset);
+    const total = p.ids.length, done = p.ids.filter(id => p.passed[id]).length, finished = planDone(p);
+    if (!total) {
+      sec.append(el("p", "prog", "今天没有要复习的卡片了。"));
+    } else {
+      sec.append(bar(done / total));
+      sec.append(el("p", "prog", finished ? "今天的 " + total + " 张都过了 ✓" : "今天 " + done + " / " + total));
+      if (!finished) sec.append(btn("primary", Object.keys(p.first).length ? "继续今天的复习" : "开始今天的复习", startDaily));
+      else if (pick(1, new Set(p.ids), t).length) sec.append(btn("primary soft", "再来 " + MORE + " 张", () => { p.size = p.ids.length + MORE; refill(p); saveSrs(); startDaily(); }));
     }
 
+    const row = el("div", "countrow");
+    row.append(el("span", "label", "每天复习多少张"));
+    const chips = el("div", "chips");
+    COUNTS.forEach(n => {
+      const c = btn("chip", n + " 张", () => { srs.count = n; if (!planDone(p) || n > p.ids.length) { p.size = n; refill(p); } saveSrs(); renderHome(); });
+      c.setAttribute("aria-pressed", String(srs.count === n));
+      chips.append(c);
+    });
+    row.append(chips);
+    sec.append(row);
+
+    let mastered = 0, learning = 0, unseen = 0;
+    all.forEach(c => { const m = srs.cards[c.cid]; if (!m) unseen++; else if (m.done) mastered++; else learning++; });
+    sec.append(el("p", "stats", "已掌握 " + mastered + " · 学习中 " + learning + " · 还没学 " + unseen));
+    sec.append(el("p", "rule", "从所有集数里自动挑：先复习快忘的，再补新的。听懂了，隔更久再出现；没听懂，明天再来。隔开几天连续听懂 5 次就算掌握，不再出现。"));
+    box.append(sec);
+  }
+
+  function renderEpisode(box) {
+    const st = loadEp(sel.date), deckE = cardsOf(sel);
+    const total = deckE.length, done = deckE.filter(it => st.passed[it.id]).length, passed = total > 0 && done === total;
+    const nS = (sel.sentences || []).length, nW = (sel.words || []).length;
+    const sec = el("section", "panel");
+    sec.append(el("h2", "ptitle", "按集复习"));
     if (days.length > 1) {
-      const others = el("div", "others");
-      others.append(el("p", null, "其他日期"));
       const chips = el("div", "chips");
       days.forEach(d => {
-        const s = load(d.date), dk = buildDeck(d);
+        const s = loadEp(d.date), dk = cardsOf(d);
         const ok = dk.length > 0 && dk.every(it => s.passed[it.id]);
-        const c = el("button", "chip", dayLabel(d.date) + (ok ? " ✓" : ""));
-        c.type = "button";
+        const c = btn("chip", dayLabel(d.date) + (ok ? " ✓" : ""), () => { sel = d; renderHome(); });
         c.setAttribute("aria-pressed", String(d === sel));
-        c.addEventListener("click", () => { sel = d; renderHome(); });
         chips.append(c);
       });
-      others.append(chips);
-      box.append(others);
+      sec.append(chips);
     }
+    sec.append(el("h3", "title", sel.title));
+    sec.append(el("p", "meta", [sel.show, nS + " 个句子", nW + " 个单词"].filter(Boolean).join(" · ")));
+    sec.append(bar(total ? done / total : 0));
+    sec.append(el("p", "prog", passed ? "已全部通过 ✓" : "已过 " + done + " / " + total));
+    sec.append(btn("primary", passed ? "再复习一遍" : touched(st) ? "继续复习" : "开始复习", () => { if (passed) put(epKey(sel.date), freshEp()); startEpisode(); }));
+    sec.append(el("p", "rule", "把这一集过一遍，不影响每日复习。第一次就听懂的直接过；没听懂过的，之后要连续听懂 " + AFTER_MISS + " 次才算过。"));
+    if (touched(st) && !passed) sec.append(btn("link", "清空这一集的进度", () => { put(epKey(sel.date), freshEp()); renderHome(); }));
+    box.append(sec);
+  }
+
+  function renderHome() {
+    stopAudio();
+    cur = null;
+    const box = $("homeMain");
+    box.textContent = "";
+    renderDaily(box);
+    renderEpisode(box);
+    const bk = el("div", "backup");
+    bk.append(btn("link", "导出进度", exportData), btn("link", "导入进度", () => $("importFile").click()));
+    box.append(bk);
+    box.append(el("p", "rule small", "进度只存在这台设备的浏览器里。建议在 Safari 里“添加到主屏幕”使用，偶尔导出备份一下。"));
     show("home");
   }
 
-  function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+  function exportData() {
+    const data = {};
+    for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.startsWith("podcast-")) data[k] = localStorage.getItem(k); }
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(data)], { type: "application/json" }));
+    a.download = "listening-progress-" + todayIso() + ".json";
+    document.body.append(a); a.click(); a.remove();
+  }
+  $("importFile").addEventListener("change", e => {
+    const f = e.target.files[0]; e.target.value = "";
+    if (!f) return;
+    f.text().then(txt => {
+      const data = JSON.parse(txt);
+      const keys = Object.keys(data).filter(k => k.startsWith("podcast-") && typeof data[k] === "string");
+      if (!keys.length) throw new Error("empty");
+      keys.forEach(k => localStorage.setItem(k, data[k]));
+      srs = loadSrs(); renderHome(); alert("进度已导入。");
+    }).catch(() => alert("这个文件读不出来，确认是导出的进度文件。"));
+  });
+
+  // ---------- review ----------
+  const kOf = it => mode === "daily" ? it.cid : it.id;
+  const isPassed = it => !!sess.passed[kOf(it)];
+  const doneCount = () => deck.filter(isPassed).length;
+  const saveSess = () => { if (mode === "daily") saveSrs(); else put(epKey(sel.date), sess); };
+
+  function startEpisode() { mode = "ep"; deck = cardsOf(sel); sess = loadEp(sel.date); begin(); }
+  function startDaily() { mode = "daily"; const p = ensurePlan(); deck = p.ids.map(id => byCid[id]); sess = p; if (deck.length) begin(); else renderHome(); }
+  function begin() { round = 0; lastId = null; queue = []; show("review"); next(); }
 
   function newRound() {
     queue = shuffle(deck.filter(it => !isPassed(it)));
-    if (queue.length > 1 && queue[0].id === lastId) { [queue[0], queue[1]] = [queue[1], queue[0]]; }
+    if (queue.length > 1 && kOf(queue[0]) === lastId) { [queue[0], queue[1]] = [queue[1], queue[0]]; }
     round++;
   }
-
-  function startReview() { round = 0; lastId = null; queue = []; show("review"); next(); }
-
   function updateTop() {
     const total = deck.length, done = doneCount();
     $("rBar").style.width = (total ? done / total * 100 : 0) + "%";
     $("rCount").textContent = "已过 " + done + "/" + total;
-    $("rRound").textContent = "第 " + round + " 轮 · 本轮还剩 " + (queue.length + 1);
+    $("rRound").textContent = (mode === "daily" ? "每日复习 · " : "") + "第 " + round + " 轮 · 本轮还剩 " + (queue.length + 1);
   }
-
   function setStage(n) {
     stage = n;
     $("card").classList.toggle("shown", n > 0);
@@ -271,40 +414,48 @@ h1{font-size:20px;font-weight:800;letter-spacing:-.01em;margin:0;color:var(--acc
     $("step").textContent = n === 0 ? "显示英文" : "显示中文";
     $("judgeBox").hidden = n < 2;
   }
-
   function next() {
     if (!queue.length) {
       if (doneCount() === deck.length) { finish(); return; }
       newRound();
     }
     cur = queue.shift();
+    const k = kOf(cur);
     $("card").className = "card" + (cur.kind === "单词" ? " word" : "");
-    $("kind").textContent = cur.kind;
+    $("kind").textContent = mode === "daily" ? cur.kind + " · " + shortDate(cur.date) : cur.kind;
     $("en").textContent = cur.en;
     $("zh").textContent = cur.zh;
     const dots = $("dots"); dots.textContent = "";
-    if (st.missed[cur.id]) for (let i = 0; i < AFTER_MISS; i++) { const s = el("span"); if (i < streakOf(cur)) s.className = "on"; dots.append(s); }
+    if (sess.missed[k]) for (let i = 0; i < AFTER_MISS; i++) { const s = el("span"); if (i < (sess.streak[k] || 0)) s.className = "on"; dots.append(s); }
     setStage(0);
     updateTop();
     play();
   }
-
   function advance() { if (cur && stage < 2) setStage(stage + 1); }
-
   function answer(know) {
     if (!cur || stage < 2) return;
-    if (!know) { st.missed[cur.id] = true; st.streak[cur.id] = 0; }
-    else if (!st.missed[cur.id]) st.passed[cur.id] = true;
-    else { st.streak[cur.id] = streakOf(cur) + 1; if (st.streak[cur.id] >= AFTER_MISS) st.passed[cur.id] = true; }
-    save();
-    lastId = cur.id;
+    const k = kOf(cur);
+    if (mode === "daily" && !(k in sess.first)) { sess.first[k] = know; remember(k, know); } // only the first answer of the day moves the memory record
+    if (!know) { sess.missed[k] = true; sess.streak[k] = 0; }
+    else if (!sess.missed[k]) sess.passed[k] = true;
+    else { sess.streak[k] = (sess.streak[k] || 0) + 1; if (sess.streak[k] >= AFTER_MISS) sess.passed[k] = true; }
+    saveSess();
+    lastId = k;
     next();
   }
-
   function finish() {
     cur = null;
     stopAudio();
-    $("doneText").textContent = dayLabel(sel.date) + "的 " + deck.length + " 张卡片都过了，今天的复习完成了。";
+    if (mode === "daily") {
+      const t = todayIso();
+      if (!srs.checkins.includes(t)) srs.checkins.push(t);
+      saveSrs();
+      $("doneTitle").textContent = "今天签到成功";
+      $("doneText").textContent = "今天的 " + deck.length + " 张都过了，已连续签到 " + checkinStreak() + " 天。";
+    } else {
+      $("doneTitle").textContent = "全部通过";
+      $("doneText").textContent = dayLabel(sel.date) + "的 " + deck.length + " 张卡片都过了。";
+    }
     show("done");
   }
 
@@ -312,7 +463,7 @@ h1{font-size:20px;font-weight:800;letter-spacing:-.01em;margin:0;color:var(--acc
   $("step").addEventListener("click", advance);
   $("know").addEventListener("click", () => answer(true));
   $("forgot").addEventListener("click", () => answer(false));
-  $("quit").addEventListener("click", () => { cur = null; renderHome(); });
+  $("quit").addEventListener("click", renderHome);
   $("back").addEventListener("click", renderHome);
   document.addEventListener("keydown", e => {
     if ($("review").hidden) return;
@@ -321,6 +472,7 @@ h1{font-size:20px;font-weight:800;letter-spacing:-.01em;margin:0;color:var(--acc
     else if (e.key === "ArrowLeft" || e.key === "1") answer(false);
     else if (e.key === "ArrowRight" || e.key === "2") answer(true);
   });
+  document.addEventListener("visibilitychange", () => { if (!document.hidden && !$("home").hidden && srs && srs.plan && srs.plan.date !== todayIso()) renderHome(); });
   if ("speechSynthesis" in window) speechSynthesis.getVoices();
 
   fetch("days.json", { cache: "no-cache" })
@@ -328,6 +480,9 @@ h1{font-size:20px;font-weight:800;letter-spacing:-.01em;margin:0;color:var(--acc
     .then(data => {
       days = data.slice().sort((a, b) => b.date.localeCompare(a.date));
       if (!days.length) { $("homeMain").textContent = ""; $("homeMain").append(el("p", "msg", "还没有复习内容。")); return; }
+      all = days.slice().reverse().flatMap(cardsOf);
+      all.forEach(c => { byCid[c.cid] = c; });
+      srs = loadSrs();
       const t = todayIso();
       sel = days.find(d => d.date < t) || days[0];
       renderHome();
