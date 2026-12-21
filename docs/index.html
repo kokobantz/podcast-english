@@ -28,6 +28,15 @@ h1{font-size:20px;font-weight:800;letter-spacing:-.01em;margin:0;color:var(--acc
 .home-main{flex:1;display:flex;flex-direction:column;gap:18px;padding-block:18px}
 .panel{display:flex;flex-direction:column;gap:12px;padding:18px;border-radius:20px;background:var(--soft)}
 .ptitle{font-size:22px;font-weight:800;letter-spacing:-.01em;margin:0}
+.phead{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.info{width:40px;height:40px;margin:-8px -8px -8px 0;border:0;background:none;color:var(--muted);display:grid;place-items:center;border-radius:50%}
+.info svg{width:22px;height:22px}
+.info:active{background:var(--line)}
+dialog{border:0;border-radius:20px;padding:22px 20px 16px;max-width:min(440px,calc(100vw - 32px));background:var(--bg);color:var(--ink);box-shadow:0 12px 40px rgba(0,0,0,.25)}
+dialog::backdrop{background:rgba(0,0,0,.35)}
+dialog h3{margin:0 0 10px;font-size:19px}
+dialog ul{margin:0 0 14px;padding-left:1.2em;display:flex;flex-direction:column;gap:6px;font-size:15px;line-height:1.5}
+dialog .primary{min-height:48px;font-size:17px}
 .panel .title{font-size:clamp(20px,5.6vw,26px)}
 .streak{margin:0;font-size:15px}
 .week{display:flex;gap:4px}
@@ -101,6 +110,7 @@ h1{font-size:20px;font-weight:800;letter-spacing:-.01em;margin:0;color:var(--acc
     <p class="msg">正在加载……</p>
   </div>
   <input id="importFile" type="file" accept="application/json,.json" hidden>
+  <dialog id="info"><h3 id="infoTitle"></h3><ul id="infoBody"></ul><form method="dialog"><button class="primary" type="submit">知道了</button></form></dialog>
 </section>
 
 <section id="review" class="screen" hidden>
@@ -250,6 +260,21 @@ h1{font-size:20px;font-weight:800;letter-spacing:-.01em;margin:0;color:var(--acc
   function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   function btn(cls, text, fn) { const b = el("button", cls, text); b.type = "button"; b.addEventListener("click", fn); return b; }
   function bar(frac) { const b = el("div", "bar"), f = el("i"); f.style.width = (frac * 100) + "%"; b.append(f); return b; }
+  const INFO_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6"/><circle cx="12" cy="7.6" r=".6" fill="currentColor"/></svg>';
+  function head(title, lines) {
+    const h = el("div", "phead");
+    h.append(el("h2", "ptitle", title));
+    const b = btn("info", null, () => {
+      $("infoTitle").textContent = title;
+      const ul = $("infoBody"); ul.textContent = "";
+      lines.forEach(l => ul.append(el("li", null, l)));
+      $("info").showModal();
+    });
+    b.setAttribute("aria-label", title + "说明");
+    b.innerHTML = INFO_ICON;
+    h.append(b);
+    return h;
+  }
   function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 
   // ---------- audio: pre-generated mp3 first, the browser's own English voice if it is missing ----------
@@ -281,7 +306,14 @@ h1{font-size:20px;font-weight:800;letter-spacing:-.01em;margin:0;color:var(--acc
   function renderDaily(box) {
     const p = ensurePlan(), t = todayIso();
     const sec = el("section", "panel");
-    sec.append(el("h2", "ptitle", "每日复习"));
+    sec.append(head("每日复习", [
+      "每天从所有集数的句子和单词里自动挑卡片：先复习快忘的，不够再补没学过的。",
+      "听懂了，间隔依次拉长到 2、4、7、15、30 天再出现；没听懂，明天再来。",
+      "隔开几天连续听懂 5 次就算掌握，以后不再出现。",
+      "当天听的那集第二天才会加进来。",
+      "一轮里第一次就听懂的直接过；没听懂过的，要再连续听懂 " + AFTER_MISS + " 次才过。",
+      "做完今天的卡片就算签到。"
+    ]));
 
     const streak = checkinStreak();
     sec.append(el("p", "streak", streak ? "已连续签到 " + streak + " 天 · 累计 " + srs.checkins.length + " 天" : srs.checkins.length ? "累计签到 " + srs.checkins.length + " 天，今天做完就重新开始连续签到" : "做完今天的复习就算签到"));
@@ -318,7 +350,6 @@ h1{font-size:20px;font-weight:800;letter-spacing:-.01em;margin:0;color:var(--acc
     let mastered = 0, learning = 0, unseen = 0;
     all.forEach(c => { const m = srs.cards[c.cid]; if (!m) unseen++; else if (m.done) mastered++; else learning++; });
     sec.append(el("p", "stats", "已掌握 " + mastered + " · 学习中 " + learning + " · 还没学 " + unseen));
-    sec.append(el("p", "rule", "从所有集数里自动挑：先复习快忘的，再补新的。听懂了，隔更久再出现；没听懂，明天再来。隔开几天连续听懂 5 次就算掌握，不再出现。"));
     box.append(sec);
   }
 
@@ -327,7 +358,11 @@ h1{font-size:20px;font-weight:800;letter-spacing:-.01em;margin:0;color:var(--acc
     const total = deckE.length, done = deckE.filter(it => st.passed[it.id]).length, passed = total > 0 && done === total;
     const nS = (sel.sentences || []).length, nW = (sel.words || []).length;
     const sec = el("section", "panel");
-    sec.append(el("h2", "ptitle", "按集复习"));
+    sec.append(head("按集复习", [
+      "把某一集的卡片全部过一遍，不记录熟练度，也不影响每日复习。",
+      "第一次就听懂的直接过；没听懂过的，要再连续听懂 " + AFTER_MISS + " 次才过。",
+      "进度只存在这台设备的浏览器里，可以在页面最下面导出备份。"
+    ]));
     if (days.length > 1) {
       const chips = el("div", "chips");
       days.forEach(d => {
@@ -344,7 +379,6 @@ h1{font-size:20px;font-weight:800;letter-spacing:-.01em;margin:0;color:var(--acc
     sec.append(bar(total ? done / total : 0));
     sec.append(el("p", "prog", passed ? "已全部通过 ✓" : "已过 " + done + " / " + total));
     sec.append(btn("primary", passed ? "再复习一遍" : touched(st) ? "继续复习" : "开始复习", () => { if (passed) put(epKey(sel.date), freshEp()); startEpisode(); }));
-    sec.append(el("p", "rule", "把这一集过一遍，不影响每日复习。第一次就听懂的直接过；没听懂过的，之后要连续听懂 " + AFTER_MISS + " 次才算过。"));
     if (touched(st) && !passed) sec.append(btn("link", "清空这一集的进度", () => { put(epKey(sel.date), freshEp()); renderHome(); }));
     box.append(sec);
   }
@@ -359,7 +393,6 @@ h1{font-size:20px;font-weight:800;letter-spacing:-.01em;margin:0;color:var(--acc
     const bk = el("div", "backup");
     bk.append(btn("link", "导出进度", exportData), btn("link", "导入进度", () => $("importFile").click()));
     box.append(bk);
-    box.append(el("p", "rule small", "进度只存在这台设备的浏览器里。建议在 Safari 里“添加到主屏幕”使用，偶尔导出备份一下。"));
     show("home");
   }
 
