@@ -17,19 +17,21 @@
 | 2026-12-03 | TED | Who should profit when AI comes to town? | 50% | 偏难（适合精听，第一遍低于 60%–80% 目标） |
 | 2026-12-20 | TED | The science behind dramatically better conversations | 80% 以上 | 偏简单到合适（话题日常，卡点主要是生词和医学词汇） |
 | 2026-12-21 | TED | 4 relationship traps that lead to burnout | 70% | 合适（卡点是学术词和熟词的语境义） |
+| 2026-12-22 | TED | How to squeeze all the juice out of retirement | 70% | 合适（卡点是习语、短语动词和生活类生词） |
 
 ## 反复出现的难点
 
 （次数为截至目前累计出现的会话数）
 
-- **地道短语 / 习语、短语动词**（3 次，问得最多）：字面都认识，合起来不懂。例：*stretched too thin*、*not a big leap*、*echo chamber*、*What struck me*、*be subject to*；*carry some baggage*、*be on to something*、*stay that way*、*front-row seat*；*out of curiosity*、*talk over*、*put differently*、*cut me open*、*What was that like?*。用户明确提出看不懂“动词 + 小词”，讲解时点出小词的核心义（over = 全面过一遍，up = 彻底，out = 出来/到底）。
-- **熟词的语境义**（3 次）：只认识常见义。例：*recognition*（认可）、*interest*（利益）、*subject*（be subject to）、*belonging*（belong to 的 -ing）、*surprising*（不一定是惊喜）；*address*（讨论、回应）、*trust*（信托）、*load*（负荷）、*sour*（变坏）；*bucket*（类别）、*pattern*（相处模式）、*glow*（满足感）、*appreciate*（重视）、*go up*（举手）。用户对"一个英文词对应多个中文"的情况容易困惑，讲解时要给出核心画面。
+- **地道短语 / 习语、短语动词**（4 次，问得最多）：字面都认识，合起来不懂。例：*stretched too thin*、*not a big leap*、*echo chamber*、*What struck me*、*be subject to*；*carry some baggage*、*be on to something*、*stay that way*、*front-row seat*；*out of curiosity*、*talk over*、*put differently*、*cut me open*、*What was that like?*；*make sense of it all*、*lose its luster*、*turn a corner*、*trial and error*、*go figure*、*buckle up*、*went nowhere*。用户明确提出看不懂“动词 + 小词”，讲解时点出小词的核心义（over = 全面过一遍，up = 彻底，out = 出来/到底）。
+- **熟词的语境义**（4 次）：只认识常见义。例：*recognition*（认可）、*interest*（利益）、*subject*（be subject to）、*belonging*（belong to 的 -ing）、*surprising*（不一定是惊喜）；*address*（讨论、回应）、*trust*（信托）、*load*（负荷）、*sour*（变坏）；*bucket*（类别）、*pattern*（相处模式）、*glow*（满足感）、*appreciate*（重视）、*go up*（举手）；*set*（固定的）、*decline*（衰退）、*deliver*（带来）、*pool*（储备）、*curl*（打冰壶）。用户对"一个英文词对应多个中文"的情况容易困惑，讲解时要给出核心画面。
 - **多词连读成一串**（1 次）：例：*I'm even up here → ai-mee-və-nʌp-heer*、*person at a → per-sə-nə-də*、*underlies our entire*。
 - **闪音 flap t**（1 次）：例：*right outside*、*put a data*、*got to → gah-də*（像 gotta）。
 - **小词弱读、h 脱落**（1 次）：例：*for it to → fə-ri-tə*、*and he asked → ən-ee-ast*、*has soured → əz soured*。
 - **n 后的 t 被吞**（1 次）：例：*county → coun-ny*、*center → cen-er*。
 - **长句结构**（1 次）：长主语（*the fact that ... means*）、省略关系代词（*the resources they possess*）、插入语隔开搭配（*take Steve Ballmer, former CEO..., on his first tour*）。
-- **背景知识 / 专业词汇**（3 次）：心理学、管理学术语 *cohesive*、*cynicism*、*emotional contagion*、*occupational syndrome*、*interdependence*、*synergy*、*timeliness*；美国县制、电网、房产税、landman 等；医学词汇 *prostate*、*biopsy*、*MRI*、*active surveillance*、*mortality*。
+- **背景知识 / 专业词汇**（4 次）：心理学、管理学术语 *cohesive*、*cynicism*、*emotional contagion*、*occupational syndrome*、*interdependence*、*synergy*、*timeliness*；美国县制、电网、房产税、landman 等；医学词汇 *prostate*、*biopsy*、*MRI*、*active surveillance*、*mortality*；北美生活词 *condo board*、*cinnamon bun*、*daffodil*、*Fitbit*、*paralegal*。
+- **听成发音相近的词**（1 次）：不认识的词会被听成认识的词。例：*cinnamon → cinema*、*daisies → disease*。讲解时对比重音和结尾音。
 - **近义词辨析**（1 次）：*reporter* vs *journalist*。
 - **自动字幕出错**（1 次）：播客 App 的自动字幕偶尔不通顺，例：*it might find surprising* 实际应为 *you might find it surprising*（you 弱化后被漏掉）。字幕读不通时先怀疑字幕，回放确认。
 
@@ -44,3 +46,4 @@
 - 如果中级节目第一遍理解度稳定在 80% 以上，可以换成 The Daily、NPR Up First、Techmeme Ride Home 这类语速更快、信息更密的节目，或者多人对话类节目。
 - 2026-12-20 那集 TED（Charles Duhigg 讲对话）第一遍已到 80% 以上，问题几乎都是生词和短语，不是连读。日常话题的 TED Talks Daily 对用户已经不算难，可以开始尝试 The Daily、NPR Up First、Techmeme Ride Home，或者两人以上的对话类节目。
 - 2026-12-21 那集 TED（Eric Quintane 讲 burnout 和人际网络）第一遍 70%，正好在目标范围内。比日常话题难一点的原因是学术词多（cohesive、contagion、cynicism、synergy），不是语速。这类心理学、管理学话题的 TED 难度刚好，可以继续穿插着听。用户常常只问单词、不贴原句，整理时用自编例句补上下文。
+- 2026-12-22 那集 TED（Riley Moynes 讲退休的四个阶段）第一遍 70%，难度合适。卡点是习语和北美日常生活词，不是语速。可以多听讲个人经历、日常生活的节目，积累这类词。
