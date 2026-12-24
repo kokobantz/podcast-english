@@ -15,7 +15,7 @@ from pathlib import Path
 import edge_tts
 
 VOICE = "en-US-BrianNeural"  # English-only Brian. Do not use the Multilingual version: it guesses the language and reads short words as Spanish etc.
-RATE = "+10%"  # a little faster than default, so linking and reductions sound more natural
+RATE = "+0%"  # natural default speed; the user found +10% too fast (2026-12-23)
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "docs" / "days.json"
 OUT = ROOT / "docs" / "audio"
