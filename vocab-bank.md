@@ -4,6 +4,28 @@
 
 | 词或短语 | 意思 | 出现过的集数 |
 |---|---|---|
+| a bias for action | 先行动起来的倾向 | [2026-12-24 TED](episodes/2026-12-24-ted-is-luck-random.md) |
+| a fair share of | 不少、相当多的 | [2026-12-24 TED](episodes/2026-12-24-ted-is-luck-random.md) |
+| a matter of time | 时间问题、早晚的事 | [2026-12-24 TED](episodes/2026-12-24-ted-is-luck-random.md) |
+| a mental hand raise | 在心里举手 | [2026-12-24 TED](episodes/2026-12-24-ted-is-luck-random.md) |
+| alertness | 警觉性、敏锐度 | [2026-12-24 TED](episodes/2026-12-24-ted-is-luck-random.md) |
+| all along | 一直以来、从头到尾 | [2026-12-24 TED](episodes/2026-12-24-ted-is-luck-random.md) |
+| alongside | 与……并存、和……一起 | [2026-12-24 TED](episodes/2026-12-24-ted-is-luck-random.md) |
+| at our disposal | 供我们使用的 | [2026-12-24 TED](episodes/2026-12-24-ted-is-luck-random.md) |
+| baked in | 早已固定在里面、去不掉的 | [2026-12-24 TED](episodes/2026-12-24-ted-is-luck-random.md) |
+| boardroom | 董事会会议室；公司高层 | [2026-12-24 TED](episodes/2026-12-24-ted-is-luck-random.md) |
+| brush (n.) | （一大片）野生灌木杂草，不可数 | [2026-12-24 TED](episodes/2026-12-24-ted-is-luck-random.md) |
+| built in | 内置的、本来就包含在里面的 | [2026-12-24 TED](episodes/2026-12-24-ted-is-luck-random.md) |
+| bush | （一丛）灌木，可数 | [2026-12-24 TED](episodes/2026-12-24-ted-is-luck-random.md) |
+| by design | 有意为之、结构本身造成的 | [2026-12-24 TED](episodes/2026-12-24-ted-is-luck-random.md) |
+| come in | （消息、通知）传来 | [2026-12-24 TED](episodes/2026-12-24-ted-is-luck-random.md) |
+| cure-all | 万能药 | [2026-12-24 TED](episodes/2026-12-24-ted-is-luck-random.md) |
+| disaster strikes | 灾难降临、突然出事 | [2026-12-24 TED](episodes/2026-12-24-ted-is-luck-random.md) |
+| erratic | 不规律的、忽东忽西的 | [2026-12-24 TED](episodes/2026-12-24-ted-is-luck-random.md) |
+| evacuation order | 疏散令、撤离令 | [2026-12-24 TED](episodes/2026-12-24-ted-is-luck-random.md) |
+| favor (v.) | 偏爱、眷顾 | [2026-12-24 TED](episodes/2026-12-24-ted-is-luck-random.md) |
+| find oneself | 不知不觉发现自己（在……） | [2026-12-24 TED](episodes/2026-12-24-ted-is-luck-random.md) |
+| get caught up in | 被卷进去、陷在里面 | [2026-12-24 TED](episodes/2026-12-24-ted-is-luck-random.md) |
 | (hands) go up | （有人）举手 | [2026-12-20 TED](episodes/2026-12-20-ted-better-conversations.md) |
 | a pool of | 一批可取用的（人、资源） | [2026-12-22 TED](episodes/2026-12-22-ted-squeeze-juice-retirement.md) |
 | a stream of | 一连串的、源源不断的 | [2026-12-23 TED](episodes/2026-12-23-ted-search-proof-aliens.md) |
@@ -122,18 +144,30 @@
 | go nowhere | 毫无进展、不了了之 | [2026-12-22 TED](episodes/2026-12-22-ted-squeeze-juice-retirement.md) |
 | gratifying | 让人欣慰、满足的 | [2026-12-22 TED](episodes/2026-12-22-ted-squeeze-juice-retirement.md) |
 | grid | 电网；网格 | [2026-12-03 TED](episodes/2026-12-03-ted-who-should-profit-ai.md) |
+| happen to (sb) | 发生在（某人）身上 | [2026-12-24 TED](episodes/2026-12-24-ted-is-luck-random.md) |
+| have a role in | 在……中起作用、有份 | [2026-12-24 TED](episodes/2026-12-24-ted-is-luck-random.md) |
 | have the good fortune to do | 有幸做 | [2026-12-03 TED](episodes/2026-12-03-ted-who-should-profit-ai.md) |
 | he goes, "..." | 他说（口语） | [2026-12-03 TED](episodes/2026-12-03-ted-who-should-profit-ai.md) |
 | headlines | 新闻标题 | [2026-12-03 TED](episodes/2026-12-03-ted-who-should-profit-ai.md) |
 | Higgs boson | 希格斯玻色子（一种基本粒子） | [2026-12-23 TED](episodes/2026-12-23-ted-search-proof-aliens.md) |
+| hindsight | 事后的认识（in hindsight 事后想来） | [2026-12-24 TED](episodes/2026-12-24-ted-is-luck-random.md) |
+| hose (sth) down | 用水管把……整个冲一遍、浇湿 | [2026-12-24 TED](episodes/2026-12-24-ted-is-luck-random.md) |
 | hostile | 敌对的 | [2026-12-03 TED](episodes/2026-12-03-ted-who-should-profit-ai.md) |
 | hubris | 狂妄自大 | [2026-12-23 TED](episodes/2026-12-23-ted-search-proof-aliens.md) |
 | humble / humility | 谦卑的 / 谦逊 | [2026-12-23 TED](episodes/2026-12-23-ted-search-proof-aliens.md) |
+| (fire) hydrant | 消防栓 | [2026-12-24 TED](episodes/2026-12-24-ted-is-luck-random.md) |
+| hymnal | 赞美诗集、圣歌本 | [2026-12-24 TED](episodes/2026-12-24-ted-is-luck-random.md) |
+| ignore | 忽视、故意不理 | [2026-12-24 TED](episodes/2026-12-24-ted-is-luck-random.md) |
 | imply | 暗示 | [2026-12-03 TED](episodes/2026-12-03-ted-who-should-profit-ai.md) |
 | in general | 总的来说 | [2026-12-20 TED](episodes/2026-12-20-ted-better-conversations.md) |
+| in our case | 就我们的情况来说 | [2026-12-24 TED](episodes/2026-12-24-ted-is-luck-random.md) |
+| in retrospect | 现在回头看、事后想来 | [2026-12-24 TED](episodes/2026-12-24-ted-is-luck-random.md) |
 | in the vicinity of | 在……附近 | [2026-12-23 TED](episodes/2026-12-23-ted-search-proof-aliens.md) |
 | in which case | 如果是那样的话 | [2026-12-23 TED](episodes/2026-12-23-ted-search-proof-aliens.md) |
+| in-laws | 配偶的家人（公婆、岳父母） | [2026-12-24 TED](episodes/2026-12-24-ted-is-luck-random.md) |
+| inflection point | 转折点、关键的拐点 | [2026-12-24 TED](episodes/2026-12-24-ted-is-luck-random.md) |
 | infrastructure | 基础设施 | [2026-12-03 TED](episodes/2026-12-03-ted-who-should-profit-ai.md) |
+| inspiration | 灵感；激励人的人或事 | [2026-12-24 TED](episodes/2026-12-24-ted-is-luck-random.md) |
 | intend for sth to do | 打算让某事…… | [2026-12-03 TED](episodes/2026-12-03-ted-who-should-profit-ai.md) |
 | interdependence | 相互依赖 | [2026-12-21 TED](episodes/2026-12-21-ted-relationship-traps-burnout.md) |
 | interest (n.) | 利益 | [2026-12-21 TED](episodes/2026-12-21-ted-relationship-traps-burnout.md) |
@@ -142,79 +176,105 @@
 | issue (v.) | （正式）发出、发布 | [2026-12-23 TED](episodes/2026-12-23-ted-search-proof-aliens.md) |
 | jog | 慢跑 | [2026-12-23 TED](episodes/2026-12-23-ted-search-proof-aliens.md) |
 | landman | 土地经纪人（石油天然气行业） | [2026-12-03 TED](episodes/2026-12-03-ted-who-should-profit-ai.md) |
+| leave it (to the last minute) | 放着不做、拖着（到最后一刻） | [2026-12-24 TED](episodes/2026-12-24-ted-is-luck-random.md) |
 | left over (from) | 剩下的、残留的 | [2026-12-23 TED](episodes/2026-12-23-ted-search-proof-aliens.md) |
 | legitimate | 正当的、合理的 | [2026-12-20 TED](episodes/2026-12-20-ted-better-conversations.md) |
 | lives /laɪvz/ | 生活（life 的复数） | [2026-12-03 TED](episodes/2026-12-03-ted-who-should-profit-ai.md) |
 | lose its luster | 失去光彩、不再吸引人 | [2026-12-22 TED](episodes/2026-12-22-ted-squeeze-juice-retirement.md) |
 | lower atmosphere | 低层大气 | [2026-12-23 TED](episodes/2026-12-23-ted-search-proof-aliens.md) |
 | magnet / magnetic | 磁铁 / 有磁性的 | [2026-12-23 TED](episodes/2026-12-23-ted-search-proof-aliens.md) |
+| major management conference | 重要的管理学学术会议 | [2026-12-24 TED](episodes/2026-12-24-ted-is-luck-random.md) |
 | make sense of | 弄懂、理清 | [2026-12-22 TED](episodes/2026-12-22-ted-squeeze-juice-retirement.md) |
 | mass (n.) | 质量 | [2026-12-23 TED](episodes/2026-12-23-ted-search-proof-aliens.md) |
 | material strength | 材料强度 | [2026-12-23 TED](episodes/2026-12-23-ted-search-proof-aliens.md) |
+| materialize | 把……变成现实；实现、成真 | [2026-12-24 TED](episodes/2026-12-24-ted-is-luck-random.md) |
+| matrix | 矩阵、四象限图 | [2026-12-24 TED](episodes/2026-12-24-ted-is-luck-random.md) |
 | memoir | 回忆录 | [2026-12-22 TED](episodes/2026-12-22-ted-squeeze-juice-retirement.md) |
 | meteor | 流星 | [2026-12-23 TED](episodes/2026-12-23-ted-search-proof-aliens.md) |
 | meteorite | 陨石（落到地面的） | [2026-12-23 TED](episodes/2026-12-23-ted-search-proof-aliens.md) |
 | Milky Way galaxy | 银河系 | [2026-12-23 TED](episodes/2026-12-23-ted-search-proof-aliens.md) |
+| mindset | 思维方式、心态 | [2026-12-24 TED](episodes/2026-12-24-ted-is-luck-random.md) |
+| misfortune | 不幸、厄运 | [2026-12-24 TED](episodes/2026-12-24-ted-is-luck-random.md) |
 | mitigate | 缓解、减轻 | [2026-12-03 TED](episodes/2026-12-03-ted-who-should-profit-ai.md) |
 | modest | 谦虚的；不大的 | [2026-12-23 TED](episodes/2026-12-23-ted-search-proof-aliens.md) |
 | molten | 熔化的（金属、岩石） | [2026-12-23 TED](episodes/2026-12-23-ted-search-proof-aliens.md) |
 | moniker | 称号、名头 | [2026-12-03 TED](episodes/2026-12-03-ted-who-should-profit-ai.md) |
 | mortality | 死亡率；人终有一死 | [2026-12-20 TED](episodes/2026-12-20-ted-better-conversations.md) |
 | MRI | 核磁共振 | [2026-12-20 TED](episodes/2026-12-20-ted-better-conversations.md) |
+| multidimensionality | 多维度、多面性 | [2026-12-24 TED](episodes/2026-12-24-ted-is-luck-random.md) |
+| navigate | （在困难中）应对、摸索着走过去 | [2026-12-24 TED](episodes/2026-12-24-ted-is-luck-random.md) |
 | network structure | 人际网络结构 | [2026-12-21 TED](episodes/2026-12-21-ted-relationship-traps-burnout.md) |
 | nevertheless | 尽管如此 | [2026-12-03 TED](episodes/2026-12-03-ted-who-should-profit-ai.md) |
+| newborn | 新生儿 | [2026-12-24 TED](episodes/2026-12-24-ted-is-luck-random.md) |
 | norms of behavior | 行为规范 | [2026-12-21 TED](episodes/2026-12-21-ted-relationship-traps-burnout.md) |
 | not a big leap | 推得不远、跨度不大 | [2026-12-21 TED](episodes/2026-12-21-ted-relationship-traps-burnout.md) |
+| not wished for | 不是自己想要的 | [2026-12-24 TED](episodes/2026-12-24-ted-is-luck-random.md) |
 | occupational syndrome | 职业综合征 | [2026-12-21 TED](episodes/2026-12-21-ted-relationship-traps-burnout.md) |
 | ocean floor | 海底 | [2026-12-23 TED](episodes/2026-12-23-ted-search-proof-aliens.md) |
 | of a type | 某一类的 | [2026-12-23 TED](episodes/2026-12-23-ted-search-proof-aliens.md) |
 | out in + 地名 | 在……那边 | [2026-12-03 TED](episodes/2026-12-03-ted-who-should-profit-ai.md) |
 | out of curiosity | 出于好奇 | [2026-12-20 TED](episodes/2026-12-20-ted-better-conversations.md) |
+| out of the ashes | 从灰烬中（重生） | [2026-12-24 TED](episodes/2026-12-24-ted-is-luck-random.md) |
 | paralegal | 律师助理（安省为持牌职业） | [2026-12-22 TED](episodes/2026-12-22-ted-squeeze-juice-retirement.md) |
 | perfect (v.) | 使完善、练到极致 | [2026-12-23 TED](episodes/2026-12-23-ted-search-proof-aliens.md) |
 | periodic table | 元素周期表 | [2026-12-23 TED](episodes/2026-12-23-ted-search-proof-aliens.md) |
 | person（名词 + person） | ……的人 / 喜欢……的人（an energy person） | [2026-12-03 TED](episodes/2026-12-03-ted-who-should-profit-ai.md) |
 | pinnacle | 顶峰、巅峰 | [2026-12-23 TED](episodes/2026-12-23-ted-search-proof-aliens.md) |
+| pitch (n.) | （简短的）自我介绍、推销说辞 | [2026-12-24 TED](episodes/2026-12-24-ted-is-luck-random.md) |
 | play (n.) | 戏剧、一出戏 | [2026-12-23 TED](episodes/2026-12-23-ted-search-proof-aliens.md) |
 | possess | 拥有（正式） | [2026-12-03 TED](episodes/2026-12-03-ted-who-should-profit-ai.md) |
+| Post-it note | 便利贴（= sticky note） | [2026-12-24 TED](episodes/2026-12-24-ted-is-luck-random.md) |
 | potential (the potential to do) | 做某事的可能 / 潜力 | [2026-12-03 TED](episodes/2026-12-03-ted-who-should-profit-ai.md) |
 | power and land sites | 有电力和土地条件的场地 | [2026-12-03 TED](episodes/2026-12-03-ted-who-should-profit-ai.md) |
+| pre-deployment | 提前部署 | [2026-12-24 TED](episodes/2026-12-24-ted-is-luck-random.md) |
 | prejudice | 偏见、成见 | [2026-12-23 TED](episodes/2026-12-23-ted-search-proof-aliens.md) |
 | property / properties | 特性、性质 | [2026-12-23 TED](episodes/2026-12-23-ted-search-proof-aliens.md) |
 | property taxes | 房产税 | [2026-12-03 TED](episodes/2026-12-03-ted-who-should-profit-ai.md) |
 | prostate | 前列腺（≠ prostrate 俯卧的） | [2026-12-20 TED](episodes/2026-12-20-ted-better-conversations.md) |
 | public hearing | 公开听证会 | [2026-12-03 TED](episodes/2026-12-03-ted-who-should-profit-ai.md) |
 | public sentiment | 公众情绪、舆论 | [2026-12-03 TED](episodes/2026-12-03-ted-who-should-profit-ai.md) |
+| pump (breast milk) | 用吸奶器吸奶 | [2026-12-24 TED](episodes/2026-12-24-ted-is-luck-random.md) |
 | put differently | 换句话说 | [2026-12-20 TED](episodes/2026-12-20-ted-better-conversations.md) |
 | quantum gravity | 量子引力 | [2026-12-23 TED](episodes/2026-12-23-ted-search-proof-aliens.md) |
 | radio signal | 无线电信号 | [2026-12-23 TED](episodes/2026-12-23-ted-search-proof-aliens.md) |
 | rate increases | （电价）上涨 | [2026-12-03 TED](episodes/2026-12-03-ted-who-should-profit-ai.md) |
 | recognition | 认可、赏识 | [2026-12-21 TED](episodes/2026-12-21-ted-relationship-traps-burnout.md) |
 | refer to A as B | 把 A 称为 B | [2026-12-03 TED](episodes/2026-12-03-ted-who-should-profit-ai.md) |
+| reframe | 换个角度看待 | [2026-12-24 TED](episodes/2026-12-24-ted-is-luck-random.md) |
 | relational trap | 人际关系陷阱 | [2026-12-21 TED](episodes/2026-12-21-ted-relationship-traps-burnout.md) |
+| renewed | 重新燃起的、焕然一新的 | [2026-12-24 TED](episodes/2026-12-24-ted-is-luck-random.md) |
 | reporter / journalist | 跑新闻的记者 / 新闻工作者（范围更大） | [2026-12-20 TED](episodes/2026-12-20-ted-better-conversations.md) |
+| resemble | 像、与……相似（直接接宾语） | [2026-12-24 TED](episodes/2026-12-24-ted-is-luck-random.md) |
+| reservoir | 水库、蓄水池 | [2026-12-24 TED](episodes/2026-12-24-ted-is-luck-random.md) |
 | right outside (of) | 就在……城外、紧挨着 | [2026-12-03 TED](episodes/2026-12-03-ted-who-should-profit-ai.md) |
 | round-the-clock | 全天候的 | [2026-12-03 TED](episodes/2026-12-03-ted-who-should-profit-ai.md) |
 | run a company | 经营公司 | [2026-12-03 TED](episodes/2026-12-03-ted-who-should-profit-ai.md) |
 | rural county | 农村县 | [2026-12-03 TED](episodes/2026-12-03-ted-who-should-profit-ai.md) |
 | search region | 搜索区域 | [2026-12-23 TED](episodes/2026-12-23-ted-search-proof-aliens.md) |
 | self-fulfilling prophecy | 自我实现的预言 | [2026-12-23 TED](episodes/2026-12-23-ted-search-proof-aliens.md) |
+| serendipity | 意外的好运、机缘巧合 | [2026-12-24 TED](episodes/2026-12-24-ted-is-luck-random.md) |
 | serve on (a board) | 在（委员会）任职 | [2026-12-22 TED](episodes/2026-12-22-ted-squeeze-juice-retirement.md) |
 | server rack | 服务器机架 | [2026-12-03 TED](episodes/2026-12-03-ted-who-should-profit-ai.md) |
 | set (adj.) / set routine | 固定的 / 固定的日常安排 | [2026-12-22 TED](episodes/2026-12-22-ted-squeeze-juice-retirement.md) |
 | shareholder | 股东 | [2026-12-03 TED](episodes/2026-12-03-ted-who-should-profit-ai.md) |
 | sled | 雪橇；拖橇 | [2026-12-23 TED](episodes/2026-12-23-ted-search-proof-aliens.md) |
 | smirk | 得意的笑、坏笑 | [2026-12-03 TED](episodes/2026-12-03-ted-who-should-profit-ai.md) |
+| societal | （整个）社会的 | [2026-12-24 TED](episodes/2026-12-24-ted-is-luck-random.md) |
 | solar system | 太阳系 | [2026-12-23 TED](episodes/2026-12-23-ted-search-proof-aliens.md) |
+| some sort of | 某种、多少有一点 | [2026-12-24 TED](episodes/2026-12-24-ted-is-luck-random.md) |
 | sour (v.) | 变坏、恶化 | [2026-12-03 TED](episodes/2026-12-03-ted-who-should-profit-ai.md) |
 | spaghettify | 拉成意大利面一样的细条 | [2026-12-23 TED](episodes/2026-12-23-ted-search-proof-aliens.md) |
 | sphere / spherule | 球体 / 小球粒 | [2026-12-23 TED](episodes/2026-12-23-ted-search-proof-aliens.md) |
 | spot (v.) | 发现、注意到 | [2026-12-23 TED](episodes/2026-12-23-ted-search-proof-aliens.md) |
 | spread A over B | 把 A 分摊到 B 上 | [2026-12-03 TED](episodes/2026-12-03-ted-who-should-profit-ai.md) |
+| squiggle | 弯弯曲曲的线 | [2026-12-24 TED](episodes/2026-12-24-ted-is-luck-random.md) |
 | start a team | 组建团队 | [2026-12-03 TED](episodes/2026-12-03-ted-who-should-profit-ai.md) |
 | stay that way | 保持现状 | [2026-12-03 TED](episodes/2026-12-03-ted-who-should-profit-ai.md) |
 | steward | 守护者、负责任的管理者 | [2026-12-03 TED](episodes/2026-12-03-ted-who-should-profit-ai.md) |
+| sting (n.) | 刺痛、心里那一下难受 | [2026-12-24 TED](episodes/2026-12-24-ted-is-luck-random.md) |
+| straight line | 直线；（比喻）一帆风顺的路 | [2026-12-24 TED](episodes/2026-12-24-ted-is-luck-random.md) |
 | stretched too thin | 分身乏术、精力被摊得太薄 | [2026-12-21 TED](episodes/2026-12-21-ted-relationship-traps-burnout.md) |
+| submit a paper | 投论文、交论文 | [2026-12-24 TED](episodes/2026-12-24-ted-is-luck-random.md) |
 | substantially | 大幅度地 | [2026-12-21 TED](episodes/2026-12-21-ted-relationship-traps-burnout.md) |
 | surface layer | 表层 | [2026-12-23 TED](episodes/2026-12-23-ted-search-proof-aliens.md) |
 | surprising | 出乎意料的（不一定是惊喜） | [2026-12-21 TED](episodes/2026-12-21-ted-relationship-traps-burnout.md) |
@@ -224,10 +284,16 @@
 | take sb on a tour (of) | 带某人参观 | [2026-12-03 TED](episodes/2026-12-03-ted-who-should-profit-ai.md) |
 | talk sth over with sb | 和某人商量 | [2026-12-20 TED](episodes/2026-12-20-ted-better-conversations.md) |
 | tend to | 往往会 | [2026-12-20 TED](episodes/2026-12-20-ted-better-conversations.md) |
+| the dreaded ... | 让人头疼的、人人都怕的 | [2026-12-24 TED](episodes/2026-12-24-ted-is-luck-random.md) |
+| The point is, ... | 重点是…… | [2026-12-24 TED](episodes/2026-12-24-ted-is-luck-random.md) |
 | the size of | 有……那么大 | [2026-12-23 TED](episodes/2026-12-23-ted-search-proof-aliens.md) |
+| The thing is, ... | 问题是、关键在于 | [2026-12-24 TED](episodes/2026-12-24-ted-is-luck-random.md) |
+| the unexpected | 意料之外的事 | [2026-12-24 TED](episodes/2026-12-24-ted-is-luck-random.md) |
+| the very | 正是那个、恰恰就是 | [2026-12-24 TED](episodes/2026-12-24-ted-is-luck-random.md) |
 | think otherwise | 不这么想、持相反看法 | [2026-12-23 TED](episodes/2026-12-23-ted-search-proof-aliens.md) |
 | timeliness | 及时性 | [2026-12-21 TED](episodes/2026-12-21-ted-relationship-traps-burnout.md) |
 | to some extent | 在某种程度上 | [2026-12-21 TED](episodes/2026-12-21-ted-relationship-traps-burnout.md) |
+| toddler | 刚会走路的小孩（约 1–3 岁） | [2026-12-24 TED](episodes/2026-12-24-ted-is-luck-random.md) |
 | town hall | 市民大会 | [2026-12-03 TED](episodes/2026-12-03-ted-who-should-profit-ai.md) |
 | trial and error | 反复试错、摸索 | [2026-12-22 TED](episodes/2026-12-22-ted-squeeze-juice-retirement.md) |
 | trust (n.) | 信托、信托基金 | [2026-12-03 TED](episodes/2026-12-03-ted-who-should-profit-ai.md) |
@@ -235,16 +301,20 @@
 | turn a corner | 出现转机 | [2026-12-22 TED](episodes/2026-12-22-ted-squeeze-juice-retirement.md) |
 | turn to sb | 转身对某人（说）；求助于 | [2026-12-03 TED](episodes/2026-12-03-ted-who-should-profit-ai.md) |
 | underlie / underlying | 构成……的基础 / 根本的 | [2026-12-03 TED](episodes/2026-12-03-ted-who-should-profit-ai.md) |
+| unidimensional | 单一维度的 | [2026-12-24 TED](episodes/2026-12-24-ted-is-luck-random.md) |
 | up here | （在）台上、这上面 | [2026-12-03 TED](episodes/2026-12-03-ted-who-should-profit-ai.md) |
 | urination | 排尿 | [2026-12-20 TED](episodes/2026-12-20-ted-better-conversations.md) |
 | validation | 肯定、被认可 | [2026-12-21 TED](episodes/2026-12-21-ted-relationship-traps-burnout.md) |
 | vast | 巨大的、极多的 | [2026-12-22 TED](episodes/2026-12-22-ted-squeeze-juice-retirement.md) |
+| Velcro | 魔术贴、尼龙搭扣 | [2026-12-24 TED](episodes/2026-12-24-ted-is-luck-random.md) |
 | Voyager | 旅行者号（NASA 探测器） | [2026-12-23 TED](episodes/2026-12-23-ted-search-proof-aliens.md) |
 | what it's like | 是什么感觉 | [2026-12-22 TED](episodes/2026-12-22-ted-squeeze-juice-retirement.md) |
 | What struck me | 让我印象深刻的是 | [2026-12-21 TED](episodes/2026-12-21-ted-relationship-traps-burnout.md) |
 | What was that like? | 那是什么感觉？ | [2026-12-20 TED](episodes/2026-12-20-ted-better-conversations.md) |
 | whatsoever | 根本、一点都（加强否定） | [2026-12-20 TED](episodes/2026-12-20-ted-better-conversations.md) |
 | without a clue | 毫无头绪 | [2026-12-22 TED](episodes/2026-12-22-ted-squeeze-juice-retirement.md) |
+| work (v.) | 行、管用、可以 | [2026-12-24 TED](episodes/2026-12-24-ted-is-luck-random.md) |
 | world-renowned | 世界知名的 | [2026-12-23 TED](episodes/2026-12-23-ted-search-proof-aliens.md) |
 | would go on to do | 后来（做了） | [2026-12-03 TED](episodes/2026-12-03-ted-who-should-profit-ai.md) |
 | yell at | 冲……吼、骂 | [2026-12-22 TED](episodes/2026-12-22-ted-squeeze-juice-retirement.md) |
+| zemblanity | 自找的、本可预见的倒霉事（serendipity 的反义词，生僻） | [2026-12-24 TED](episodes/2026-12-24-ted-is-luck-random.md) |
