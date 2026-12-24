@@ -4,6 +4,7 @@
 
 | 日期 | 节目 | 标题 | 话题 | 第一遍理解度 | 笔记 |
 |---|---|---|---|---|---|
+| 2026-12-23 | TED | My search for proof aliens exist | 科学 / 天文 | 40% 以下 | [笔记](2026-12-23-ted-search-proof-aliens.md) |
 | 2026-12-22 | TED | How to squeeze all the juice out of retirement | 心理 / 退休生活 | 70% | [笔记](2026-12-22-ted-squeeze-juice-retirement.md) |
 | 2026-12-21 | TED | 4 relationship traps that lead to burnout | 心理 / 职场 | 70% | [笔记](2026-12-21-ted-relationship-traps-burnout.md) |
 | 2026-12-20 | TED | The science behind dramatically better conversations | 心理 / 沟通 | 80% 以上 | [笔记](2026-12-20-ted-better-conversations.md) |
