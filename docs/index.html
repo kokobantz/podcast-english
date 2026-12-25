@@ -220,7 +220,8 @@ dialog .primary{min-height:48px;font-size:17px}
   function cardsOf(day) {
     const s = (day.sentences || []).map((p, i) => ({ id: "s" + i, kind: "句子", en: p[0], zh: p[1] }));
     const w = (day.words || []).map((p, i) => ({ id: "w" + i, kind: "单词", en: p[0], zh: p[1] }));
-    return s.concat(w).map(c => Object.assign(c, { date: day.date, cid: day.date + "/" + c.id }));
+    const x = (day.terms || []).map((p, i) => ({ id: "t" + i, kind: "专有名词", en: p[0], zh: p[1], epOnly: true })); // niche terms: by-episode review only, never in the daily review
+    return s.concat(w, x).map(c => Object.assign(c, { date: day.date, cid: day.date + "/" + c.id }));
   }
 
   // Cards that are due come first (earliest due, then weakest); then cards never studied, oldest episode first.
@@ -321,6 +322,7 @@ dialog .primary{min-height:48px;font-size:17px}
       "听懂了，间隔依次拉长到 2、4、7、15、30 天再出现；没听懂，明天再来。",
       "隔开几天连续听懂 5 次就算掌握，以后不再出现。",
       "当天听的那集第二天才会加进来。",
+      "专有名词不会出现在这里，只在按集复习里出现。",
       "一轮里第一次就听懂的直接过；没听懂过的，要再连续听懂 " + AFTER_MISS + " 次才过。",
       "做完今天的卡片就算签到。"
     ]));
@@ -366,10 +368,10 @@ dialog .primary{min-height:48px;font-size:17px}
   function renderEpisode(box) {
     const st = loadEp(sel.date), deckE = cardsOf(sel);
     const total = deckE.length, done = deckE.filter(it => st.passed[it.id]).length, passed = total > 0 && done === total;
-    const nS = (sel.sentences || []).length, nW = (sel.words || []).length;
+    const nS = (sel.sentences || []).length, nW = (sel.words || []).length, nT = (sel.terms || []).length;
     const sec = el("section", "panel");
     sec.append(head("按集复习", [
-      "把某一集的卡片全部过一遍，不记录熟练度，也不影响每日复习。",
+      "把某一集的卡片全部过一遍，包括专有名词；不记录熟练度，也不影响每日复习。",
       "第一次就听懂的直接过；没听懂过的，要再连续听懂 " + AFTER_MISS + " 次才过。",
       "用 Google 登录后，进度会同步到云端，换设备也不会丢；没登录时只存在这台设备的浏览器里。"
     ]));
@@ -385,7 +387,7 @@ dialog .primary{min-height:48px;font-size:17px}
       sec.append(chips);
     }
     sec.append(el("h3", "title", sel.title));
-    sec.append(el("p", "meta", [sel.show, nS + " 个句子", nW + " 个单词"].filter(Boolean).join(" · ")));
+    sec.append(el("p", "meta", [sel.show, nS + " 个句子", nW + " 个单词", nT ? nT + " 个专有名词" : ""].filter(Boolean).join(" · ")));
     sec.append(bar(total ? done / total : 0));
     sec.append(el("p", "prog", passed ? "已全部通过 ✓" : "已过 " + done + " / " + total));
     sec.append(btn("primary", passed ? "再复习一遍" : touched(st) ? "继续复习" : "开始复习", () => { if (passed) put(epKey(sel.date), freshEp()); startEpisode(); }));
@@ -564,7 +566,7 @@ dialog .primary{min-height:48px;font-size:17px}
     }
     cur = queue.shift();
     const k = kOf(cur);
-    $("card").className = "card" + (cur.kind === "单词" ? " word" : "");
+    $("card").className = "card" + (cur.kind !== "句子" ? " word" : "");
     $("kind").textContent = mode === "daily" ? cur.kind + " · " + shortDate(cur.date) : cur.kind;
     $("en").textContent = cur.en;
     $("zh").textContent = cur.zh;
@@ -623,7 +625,7 @@ dialog .primary{min-height:48px;font-size:17px}
     .then(data => {
       days = data.slice().sort((a, b) => b.date.localeCompare(a.date));
       if (!days.length) { $("homeMain").textContent = ""; $("homeMain").append(el("p", "msg", "还没有复习内容。")); return; }
-      all = days.slice().reverse().flatMap(cardsOf);
+      all = days.slice().reverse().flatMap(cardsOf).filter(c => !c.epOnly);
       all.forEach(c => { byCid[c.cid] = c; });
       srs = loadSrs();
       const t = todayIso();

@@ -31,8 +31,9 @@ description: 把当前会话讨论的这一集播客整理成复习笔记，并�
 
 ## 6. 更新复习网站并推送到 GitHub
 复习网站部署在 GitHub Pages：https://kokobantz.github.io/podcast-english/ （仓库 `kokobantz/podcast-english`，公开；源文件在 `docs/`）。
-- 在 `docs/days.json` 里加一条当天的记录（数组里每条一行），格式和已有记录一样：`date`、`show`、`title`、`range`（精听到哪里）、`sentences`（[英文原句, 中文意思]）、`words`（[词或短语, 中文意思]）。同一天如果已经有记录，就合并进去。
+- 在 `docs/days.json` 里加一条当天的记录（数组里每条一行），格式和已有记录一样：`date`、`show`、`title`、`range`（精听到哪里）、`sentences`（[英文原句, 中文意思]）、`words`（[词或短语, 中文意思]）、`terms`（专有名词，格式同 `words`，没有就不写）。同一天如果已经有记录，就合并进去。
 - 内容要简单：只放这次会话里问过的原句和单词，每个只配一个简短的中文意思，不要发音、例句、语法。
+- `words` 和 `terms` 由你自己分，不用逐个问用户。标准是“换个话题还会不会碰到它”：会，放 `words`（进每日复习的长期词库）；某个领域专用、平时很少遇到的（如 KKR、heat pump、portfolio companies），放 `terms`（只在按集复习里出现，不进每日复习）。
 - 用 Python 检查一下 `docs/days.json` 是合法的 JSON。
 - 运行 `python scripts/make_audio.py` 生成新卡片的音频（放在 `docs/audio/<日期>/`，已有的会跳过）。需要 `edge-tts`，没装就先 `python -m pip install --user edge-tts`。如果生成失败，网页会自动改用浏览器自带的朗读，告诉用户一声即可。
 - 如果合并进已有日期时改动了已有句子的顺序或内容，用 `--force` 重新生成那一天的音频，避免声音和文字对不上；这时把 `docs/index.html` 里的 `AUDIO_VER` 加 1，免得手机继续用缓存里的旧音频。

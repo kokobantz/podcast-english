@@ -4,6 +4,7 @@
 
 | 日期 | 节目 | 标题 | 话题 | 第一遍理解度 | 笔记 |
 |---|---|---|---|---|---|
+| 2026-12-25 | TED | Why your best investment choice is to go clean | 商业 / 气候投资 | 30% | [笔记](2026-12-25-ted-best-investment-go-clean.md) |
 | 2026-12-24 | TED | Is luck random — or can you cultivate it? | 心理 / 运气 | 70% | [笔记](2026-12-24-ted-is-luck-random.md) |
 | 2026-12-23 | TED | My search for proof aliens exist | 科学 / 天文 | 40% 以下 | [笔记](2026-12-23-ted-search-proof-aliens.md) |
 | 2026-12-22 | TED | How to squeeze all the juice out of retirement | 心理 / 退休生活 | 70% | [笔记](2026-12-22-ted-squeeze-juice-retirement.md) |

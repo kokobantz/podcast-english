@@ -1,6 +1,6 @@
 """Generate an mp3 for every card in docs/days.json.
 
-Files go to docs/audio/<date>/<id>.mp3 (s0, s1, ... for sentences; w0, w1, ... for words),
+Files go to docs/audio/<date>/<id>.mp3 (s0, s1, ... for sentences; w0, w1, ... for words; t0, t1, ... for niche terms),
 matching the ids the review page uses. Existing files are skipped, so it is safe to rerun.
 
 Usage:  python scripts/make_audio.py           (only missing files)
@@ -34,6 +34,8 @@ def cards(day):
         yield f"s{i}", en
     for i, (en, _zh) in enumerate(day.get("words", [])):
         yield f"w{i}", en
+    for i, (en, _zh) in enumerate(day.get("terms", [])):
+        yield f"t{i}", en
 
 
 async def main(force: bool) -> None:
