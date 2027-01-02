@@ -164,7 +164,9 @@ dialog .primary{min-height:48px;font-size:17px}
 <script>
 {
   const AFTER_MISS = 2; // in one sitting: a card heard right the first time passes at once; once missed, it needs this many right in a row
-  const STEPS = [1, 2, 4, 7, 15, 30]; // daily review: days until a card comes back at each level; right at the last level = mastered, never shown again
+  const STEPS = [1, 2, 4]; // daily review: days until a card comes back after 0, 1, 2 right days in a row; the 3rd in a row = mastered, never shown again
+  const NEW_SHARE = 0.4; // daily review: share of each day kept for cards never studied, so due cards can't crowd out new episodes
+  const PLAN_VER = 2; // bump when the picking rule changes: today's unanswered cards are then picked again
   const COUNTS = [30, 50, 60, 70, 80, 100];
   const MORE = 20;
   const AUDIO_VER = 4; // bump when audio is regenerated, so phones don't keep the old cached files
@@ -214,7 +216,11 @@ dialog .primary{min-height:48px;font-size:17px}
   // Daily review: one memory record per card across every episode.
   const SRS = "podcast-srs";
   let srs = null;
-  function loadSrs() { const v = get(SRS) || {}; return { cards: v.cards || {}, plan: v.plan || null, checkins: v.checkins || [], count: v.count || 50, countAt: v.countAt || 0 }; }
+  function loadSrs() {
+    const v = get(SRS) || {};
+    Object.values(v.cards || {}).forEach(m => { if (!m.done && m.lv >= STEPS.length) { m.done = true; m.due = null; } }); // saved under the old, longer ladder
+    return { cards: v.cards || {}, plan: v.plan || null, checkins: v.checkins || [], count: v.count || 50, countAt: v.countAt || 0 };
+  }
   const saveSrs = () => put(SRS, srs);
 
   function cardsOf(day) {
@@ -224,24 +230,32 @@ dialog .primary{min-height:48px;font-size:17px}
     return s.concat(w, x).map(c => Object.assign(c, { date: day.date, cid: day.date + "/" + c.id }));
   }
 
-  // Cards that are due come first (earliest due, then weakest); then cards never studied, oldest episode first.
+  // Up to `fresh` cards never studied, then due cards; either side fills in when the other runs short.
+  // Newest episode first on both sides, to settle recent material before old.
   // Today's episode is left out: it was just heard, so a right answer would mean little.
-  function pick(n, exclude, today) {
+  function pick(n, exclude, today, fresh) {
+    const byNew = (a, b) => b.date.localeCompare(a.date);
     const due = all.filter(c => { const m = srs.cards[c.cid]; return m && !m.done && m.due <= today && !exclude.has(c.cid); })
-      .sort((a, b) => { const x = srs.cards[a.cid], y = srs.cards[b.cid]; return x.due.localeCompare(y.due) || x.lv - y.lv; });
-    const unseen = all.filter(c => !srs.cards[c.cid] && c.date < today && !exclude.has(c.cid));
-    return due.concat(unseen).slice(0, n);
+      .sort((a, b) => { const x = srs.cards[a.cid], y = srs.cards[b.cid]; return byNew(a, b) || x.due.localeCompare(y.due) || x.lv - y.lv; });
+    const unseen = all.filter(c => !srs.cards[c.cid] && c.date < today && !exclude.has(c.cid)).sort(byNew);
+    const q = Math.min(Math.max(0, fresh), unseen.length, n);
+    return unseen.slice(0, q).concat(due, unseen.slice(q)).slice(0, n);
   }
   function refill(p) {
     const ok = p.ids.filter(id => byCid[id]);
-    const answered = ok.filter(id => id in p.first), pending = ok.filter(id => !(id in p.first));
+    const answered = ok.filter(id => id in p.first);
+    const pending = p.ver === PLAN_VER ? ok.filter(id => !(id in p.first) && !(srs.cards[id] && srs.cards[id].done)) : [];
+    p.ver = PLAN_VER;
     let ids = answered.concat(pending.slice(0, Math.max(0, p.size - answered.length)));
-    if (ids.length < p.size) ids = ids.concat(pick(p.size - ids.length, new Set(ids), p.date).map(c => c.cid));
+    if (ids.length < p.size) {
+      const had = ids.filter(id => { const m = srs.cards[id]; return !m || (id in p.first && m.n === 1); }).length; // new cards already in today's plan
+      ids = ids.concat(pick(p.size - ids.length, new Set(ids), p.date, Math.round(p.size * NEW_SHARE) - had).map(c => c.cid));
+    }
     p.ids = ids;
   }
   function ensurePlan() {
     const t = todayIso();
-    if (!srs.plan || srs.plan.date !== t) srs.plan = { date: t, size: srs.count, ids: [], first: {}, streak: {}, missed: {}, passed: {} };
+    if (!srs.plan || srs.plan.date !== t) srs.plan = { ver: PLAN_VER, date: t, size: srs.count, ids: [], first: {}, streak: {}, missed: {}, passed: {} };
     refill(srs.plan);
     saveSrs();
     return srs.plan;
@@ -318,9 +332,9 @@ dialog .primary{min-height:48px;font-size:17px}
     const p = ensurePlan(), t = todayIso();
     const sec = el("section", "panel");
     sec.append(head("每日复习", [
-      "每天从所有集数的句子和单词里自动挑卡片：先复习快忘的，不够再补没学过的。",
-      "听懂了，间隔依次拉长到 2、4、7、15、30 天再出现；没听懂，明天再来。",
-      "隔开几天连续听懂 5 次就算掌握，以后不再出现。",
+      "每天约四成是没学过的新卡，其余是到期要复习的卡；哪边不够就用另一边补。都从最近的一集开始挑。",
+      "第一次听懂，2 天后再出现；连续第二次听懂，4 天后再出现；没听懂，明天再来，次数重新算。",
+      "连续 3 次复习都听懂就算掌握，以后不再出现。同一天里只算第一次。",
       "当天听的那集第二天才会加进来。",
       "专有名词不会出现在这里，只在按集复习里出现。",
       "一轮里第一次就听懂的直接过；没听懂过的，要再连续听懂 " + AFTER_MISS + " 次才过。",
@@ -345,7 +359,7 @@ dialog .primary{min-height:48px;font-size:17px}
       sec.append(bar(done / total));
       sec.append(el("p", "prog", finished ? "今天的 " + total + " 张都过了 ✓" : "今天 " + done + " / " + total));
       if (!finished) sec.append(btn("primary", Object.keys(p.first).length ? "继续今天的复习" : "开始今天的复习", startDaily));
-      else if (pick(1, new Set(p.ids), t).length) sec.append(btn("primary soft", "再来 " + MORE + " 张", () => { p.size = p.ids.length + MORE; refill(p); saveSrs(); startDaily(); }));
+      else if (pick(1, new Set(p.ids), t, 0).length) sec.append(btn("primary soft", "再来 " + MORE + " 张", () => { p.size = p.ids.length + MORE; refill(p); saveSrs(); startDaily(); }));
     }
 
     const row = el("div", "countrow");
